@@ -1,0 +1,38 @@
+{
+  "_note": "Sample only. The business, people, prices and phone numbers are made up: swap every line for your own facts.",
+  "size": "6x9",
+  "deliveryMethod": "targeted",
+  "colors": {
+    "primary": "#33241D",
+    "accent": "#C65D3B"
+  },
+  "business": {
+    "name": "Bright Path Plumbing",
+    "phone": "(555) 555-0154",
+    "website": "brightpath.example",
+    "license": "Plumbing license 000000"
+  },
+  "front": {
+    "layout": "review",
+    "review": {
+      "quote": "They showed up when they said they would and the price was the price.",
+      "by": "Sample review, use your own"
+    },
+    "cta": "Call for a price",
+    "headline": "Plumbing without the runaround"
+  },
+  "back": {
+    "headline": "What you can count on",
+    "items": [
+      "A text when we're on the way",
+      "A price before we start",
+      "Shoe covers and a clean floor when we leave"
+    ],
+    "offer": {
+      "value": "$50 off",
+      "label": "any repair",
+      "expires": "August 31",
+      "terms": "New customers. Repairs over $250."
+    }
+  }
+}

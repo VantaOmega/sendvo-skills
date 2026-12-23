@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1875" height="1275" viewBox="-10.5 -10.5 525 357">
+<title>Sendvo 4x6 targeted front guide. Remove before exporting.</title>
+<path fill-rule="evenodd" fill="#E5007E" fill-opacity="0.16" d="M-10.5 -10.5h525v357h-525zM0 0v336h504v-336z"/>
+<rect x="0" y="0" width="504" height="336" fill="none" stroke="#E5007E" stroke-width="1.2"/><rect x="10.5" y="10.5" width="483" height="315" fill="none" stroke-dasharray="6 4" stroke="#0091D5" stroke-width="1"/>
+<text x="252" y="144" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#3A3F47" text-anchor="middle">4x6 front</text>
+<text x="252" y="166.4" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#3A3F47" text-anchor="middle">Make the file 1875 x 1275 px</text>
+<text x="252" y="182.4" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#3A3F47" text-anchor="middle">(6.25 x 4.25 in at 300 DPI)</text>
+<text x="252" y="201.6" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#3A3F47" text-anchor="middle">Pink edge is cut off: run backgrounds through it</text>
+<text x="252" y="217.6" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#3A3F47" text-anchor="middle">Words stay inside the blue dashes, 1/8 in</text>
+<text x="252" y="233.6" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#3A3F47" text-anchor="middle">from the cut. 1/4 in is safer</text>
+<text x="252" y="252.8" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#3A3F47" text-anchor="middle">Delete this layer before you export</text>
+</svg>

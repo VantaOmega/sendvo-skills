@@ -1,0 +1,15 @@
+{
+  "name": "sendvo-skills",
+  "description": "Direct mail skills for Sendvo customers.",
+  "owner": {
+    "name": "Sendvo",
+    "url": "https://www.sendvo.io"
+  },
+  "plugins": [
+    {
+      "name": "sendvo",
+      "source": "./",
+      "description": "Plan, target and design direct mail that prints right in Sendvo."
+    }
+  ]
+}

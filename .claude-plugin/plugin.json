@@ -1,0 +1,22 @@
+{
+  "name": "sendvo",
+  "displayName": "Sendvo",
+  "version": "1.0.0",
+  "description": "Plan, target and design direct mail that prints right in Sendvo: audiences, mail routes, postcards at exact sizes, 64 ready-made mailing ideas, and results.",
+  "author": {
+    "name": "Sendvo",
+    "url": "https://www.sendvo.io"
+  },
+  "homepage": "https://www.sendvo.io/mcp",
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://www.sendvo.io/privacy",
+  "repository": "https://github.com/VantaOmega/sendvo-skills",
+  "license": "MIT",
+  "keywords": ["direct mail", "postcards", "eddm", "marketing", "local business", "design"],
+  "mcpServers": {
+    "sendvo": {
+      "type": "http",
+      "url": "https://api.sendvo.io/mcp"
+    }
+  }
+}

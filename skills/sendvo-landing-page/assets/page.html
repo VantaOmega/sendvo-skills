@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>[Offer] | [Business name]</title>
+    <meta name="description" content="[The offer in one plain sentence, with the town.]" />
+    <!-- Mail-only offer: keep it out of search results. Delete this line to let people find it. -->
+    <meta name="robots" content="noindex" />
+    <style>
+      /* Take these from the card. --on-main is for words on top of --main: white on a dark color,
+         and the same as --dark on a light color such as yellow. */
+      :root {
+        --main: #1f5b3a;
+        --on-main: #ffffff;
+        --dark: #14251b;
+        --light: #f6f3ea;
+      }
+      * { box-sizing: border-box; margin: 0; }
+      body {
+        background: var(--light);
+        color: var(--dark);
+        font: 400 1.125rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      .wrap { max-width: 40rem; margin: 0 auto; padding: 0 1.25rem; }
+      .top { background: var(--main); color: var(--on-main); padding: 1.25rem 0 2.25rem; }
+      .name { font-weight: 700; margin-bottom: 1.75rem; }
+      h1 { font-size: clamp(2.25rem, 10vw, 3.5rem); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
+      .ends { margin-top: 0.9rem; font-size: 1.2rem; }
+      .button {
+        display: block; margin-top: 1.5rem; padding: 1.1rem 1.25rem; border-radius: 0.6rem;
+        background: var(--on-main); color: var(--main); font-size: 1.3rem; font-weight: 700;
+        text-align: center; text-decoration: none;
+      }
+      .button:focus-visible, a:focus-visible { outline: 3px solid var(--dark); outline-offset: 3px; }
+      .top .button:focus-visible { outline-color: var(--on-main); }
+      .bottom .button { background: var(--main); color: var(--on-main); }
+      section { padding: 2rem 0 0; }
+      h2 { font-size: 1.4rem; line-height: 1.2; margin-bottom: 0.75rem; }
+      ul { list-style: none; padding: 0; }
+      li { padding: 0.6rem 0 0.6rem 2rem; position: relative; }
+      li::before { content: "✓"; position: absolute; left: 0; color: var(--dark); font-weight: 700; }
+      blockquote { border-left: 4px solid var(--main); padding-left: 1rem; font-size: 1.2rem; }
+      blockquote footer { margin-top: 0.4rem; font-size: 1rem; }
+      .code { display: inline-block; padding: 0.4rem 0.9rem; border: 2px dashed var(--main); font-weight: 700; font-size: 1.4rem; letter-spacing: 0.06em; }
+      .small { font-size: 0.95rem; padding-bottom: 2.5rem; }
+      .small p + p { margin-top: 0.75rem; }
+      a { color: var(--dark); }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <p class="name">[Business name]</p>
+        <h1>[The same offer as the card]</h1>
+        <p class="ends">[Through Saturday, May 15. Lakewood homes only.]</p>
+        <!-- There are two Call buttons, here and near the bottom. Both must use the card's number,
+             in the link and in the words. For booking, donating or directions, change both the same way. -->
+        <a class="button" href="tel:[+15551234567]">Call [phone number]</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section>
+        <h2>What you get</h2>
+        <ul>
+          <li>[First plain benefit]</li>
+          <li>[Second]</li>
+          <li>[Third]</li>
+        </ul>
+      </section>
+
+      <!-- Use a real review, word for word and with permission, or delete this section. Say so here if the
+           customer was paid or given something, works there or is family, or did better than most. -->
+      <section>
+        <blockquote>
+          <p>[Their exact words]</p>
+          <footer>[First name, neighborhood]</footer>
+        </blockquote>
+      </section>
+
+      <!-- Delete this section if the card has no code. -->
+      <section>
+        <h2>Mention this code</h2>
+        <p class="code">[CODE]</p>
+      </section>
+
+      <!-- The second Call button. Same number as the one at the top. -->
+      <section class="bottom">
+        <a class="button" href="tel:[+15551234567]">Call [phone number]</a>
+      </section>
+
+      <section class="small">
+        <p>[Conditions, in full sentences: who it's for, what's left out, when it ends.]</p>
+        <p>[Street address, city, hours, license number if your trade needs one.]</p>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+{
+  "_note": "Sample only. The business, people, prices and phone numbers are made up: swap every line for your own facts.",
+  "size": "6x9",
+  "deliveryMethod": "targeted",
+  "colors": {
+    "primary": "#1B1F23",
+    "accent": "#E07A1F"
+  },
+  "business": {
+    "name": "Fairview Auto Care",
+    "phone": "(555) 555-0148",
+    "website": "fairviewauto.example",
+    "address": "300 Depot Road, next to the post office",
+    "hours": "Mon to Sat 7 to 6"
+  },
+  "front": {
+    "layout": "price-list",
+    "headline": "Know the price before you pull in",
+    "prices": [
+      {
+        "name": "Oil change, up to 5 quarts",
+        "price": "$54"
+      },
+      {
+        "name": "Tire rotation",
+        "price": "$25"
+      },
+      {
+        "name": "Brake check",
+        "price": "Free"
+      },
+      {
+        "name": "AC check",
+        "price": "$39"
+      },
+      {
+        "name": "Battery test",
+        "price": "Free"
+      },
+      {
+        "name": "Wiper blades, pair",
+        "price": "$32"
+      }
+    ],
+    "cta": "Book a time"
+  },
+  "back": {
+    "headline": "Why neighbors drive to Depot Road",
+    "items": [
+      "Photos of anything we recommend",
+      "Certified technicians",
+      "Free ride home within 5 miles"
+    ],
+    "offer": {
+      "value": "$20 off",
+      "label": "any service over $100",
+      "expires": "July 31",
+      "terms": "One per visit. Bring this card."
+    },
+    "qr": {
+      "url": "https://fairviewauto.example/book",
+      "label": "Book a time"
+    }
+  }
+}

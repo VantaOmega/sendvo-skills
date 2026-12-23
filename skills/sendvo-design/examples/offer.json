@@ -1,0 +1,32 @@
+{
+  "_note": "Sample only. The business, people, prices and phone numbers are made up: swap every line for your own facts.",
+  "size": "4x6",
+  "deliveryMethod": "targeted",
+  "palette": "harbor",
+  "business": {
+    "name": "Corner Brew",
+    "phone": "(555) 555-0131",
+    "website": "cornerbrew.example",
+    "address": "3 Mill Street, Fairview"
+  },
+  "front": {
+    "layout": "crest",
+    "headline": "Your new corner coffee shop",
+    "offer": {
+      "value": "Free",
+      "label": "coffee with any pastry",
+      "terms": "One per visit",
+      "expires": "June 30"
+    },
+    "cta": "Call ahead to order",
+    "photo": { "templateId": "studio-food-espresso" }
+  },
+  "back": {
+    "headline": "Open at six",
+    "body": "Fresh pastries, every day but Monday.",
+    "qr": {
+      "url": "https://cornerbrew.example/menu",
+      "label": "See the menu"
+    }
+  }
+}

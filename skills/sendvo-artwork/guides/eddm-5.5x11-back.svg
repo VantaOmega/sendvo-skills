@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3375" height="1725" viewBox="-10.5 -10.5 945 483">
+<title>Sendvo 5.5x11 eddm back guide. Remove before exporting.</title>
+<path fill-rule="evenodd" fill="#E5007E" fill-opacity="0.16" d="M-10.5 -10.5h945v483h-945zM0 0v462h924v-462z"/>
+<rect x="0" y="0" width="924" height="462" fill="none" stroke="#E5007E" stroke-width="1.2"/><rect x="10.5" y="10.5" width="903" height="441" fill="none" stroke-dasharray="6 4" stroke="#0091D5" stroke-width="1"/><rect x="577.5" y="10.5" width="336" height="199.5" fill="#D92D20" fill-opacity="0.1" stroke="#D92D20" stroke-width="1"/><text x="745.5" y="113.25" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#D92D20" text-anchor="middle">Address prints here. Keep empty</text><rect x="787.5" y="10.5" width="126" height="96.6" fill="#B7791F" fill-opacity="0.1" stroke="#B7791F" stroke-width="1"/><text x="850.5" y="61.8" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#B7791F" text-anchor="middle">Postage</text>
+<text x="288.75" y="251" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#3A3F47" text-anchor="middle">5.5x11 back</text>
+<text x="288.75" y="273.4" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#3A3F47" text-anchor="middle">Make the file 3375 x 1725 px</text>
+<text x="288.75" y="289.4" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#3A3F47" text-anchor="middle">(11.25 x 5.75 in at 300 DPI)</text>
+<text x="288.75" y="308.6" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#3A3F47" text-anchor="middle">Pink edge is cut off: run backgrounds through it</text>
+<text x="288.75" y="324.6" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#3A3F47" text-anchor="middle">Words stay inside the blue dashes, 1/8 in</text>
+<text x="288.75" y="340.6" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#3A3F47" text-anchor="middle">from the cut. 1/4 in is safer</text>
+<text x="288.75" y="359.8" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#3A3F47" text-anchor="middle">Delete this layer before you export</text>
+</svg>

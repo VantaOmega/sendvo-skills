@@ -1,0 +1,50 @@
+{
+  "_note": "Sample only. The business, people, prices and phone numbers are made up: swap every line for your own facts.",
+  "size": "6x11",
+  "deliveryMethod": "targeted",
+  "colors": {
+    "primary": "#16202A",
+    "accent": "#1C7ED6"
+  },
+  "business": {
+    "name": "Fairview Exteriors",
+    "phone": "(555) 555-0171",
+    "website": "fairviewexteriors.example",
+    "license": "Contractor license 000000"
+  },
+  "front": {
+    "layout": "before-after",
+    "headline": "Same house. Two days later.",
+    "photos": [
+      {
+        "uploadId": "YOUR_BEFORE_UPLOAD_ID",
+        "alt": "House front before washing and painting",
+        "label": "Before"
+      },
+      {
+        "uploadId": "YOUR_AFTER_UPLOAD_ID",
+        "alt": "Same house after washing and painting",
+        "label": "After"
+      }
+    ],
+    "cta": "Free estimate"
+  },
+  "back": {
+    "headline": "Your street, our next job",
+    "items": [
+      "House washing",
+      "Exterior painting",
+      "Gutters and trim"
+    ],
+    "offer": {
+      "value": "10% off",
+      "label": "when a neighbor books too",
+      "expires": "October 15",
+      "terms": "Same week, same street."
+    },
+    "qr": {
+      "url": "https://fairviewexteriors.example/estimate",
+      "label": "Ask for an estimate"
+    }
+  }
+}

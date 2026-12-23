@@ -1,0 +1,38 @@
+{
+  "_note": "Sample only. The business, people, prices and phone numbers are made up: swap every line for your own facts.",
+  "size": "5.5x11",
+  "deliveryMethod": "eddm",
+  "palette": "paprika",
+  "business": {
+    "name": "Fairview Books",
+    "phone": "(555) 555-0125",
+    "website": "fairviewbooks.example",
+    "address": "77 Main Street, Fairview"
+  },
+  "front": {
+    "layout": "souvenir",
+    "headline": "Fall book fair on Main Street",
+    "subhead": "Story time, used books by the bag and cider for everyone",
+    "event": {
+      "month": "OCT",
+      "day": "12",
+      "weekday": "Saturday",
+      "time": "10 am to 4 pm",
+      "place": "77 Main Street"
+    },
+    "cta": "Free to come. Questions?",
+    "photo": { "templateId": "studio-give-books-eddm" }
+  },
+  "back": {
+    "headline": "What's happening",
+    "items": [
+      "10:30 story time for little ones",
+      "Noon: meet three local authors",
+      "Fill a bag of used books for $10"
+    ],
+    "qr": {
+      "url": "https://fairviewbooks.example/fair",
+      "label": "Full schedule"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "_note": "Sample only. The business, people, prices and phone numbers are made up: swap every line for your own facts.",
+  "size": "6x9",
+  "deliveryMethod": "targeted",
+  "colors": {
+    "primary": "#1C2B3A",
+    "accent": "#B08D2E"
+  },
+  "business": {
+    "name": "Dana Whitlock, Keystone Realty",
+    "phone": "(555) 555-0163",
+    "website": "danawhitlock.example",
+    "license": "Real estate license 000000. Equal Housing Opportunity."
+  },
+  "front": {
+    "layout": "stats",
+    "headline": "What homes did here last quarter",
+    "stats": [
+      {
+        "value": "$482K",
+        "label": "median sale price"
+      },
+      {
+        "value": "14",
+        "label": "days to go under contract"
+      },
+      {
+        "value": "23",
+        "label": "homes sold"
+      }
+    ],
+    "source": "Sample figures. Use your own MLS numbers and name the dates.",
+    "cta": "Ask for the full report"
+  },
+  "back": {
+    "headline": "What it means for you",
+    "items": [
+      "Fewer homes for sale than last spring",
+      "Well-priced homes are going in two weeks",
+      "Buyers still want updated kitchens first"
+    ],
+    "qr": {
+      "url": "https://danawhitlock.example/maple-park",
+      "label": "Get the full report"
+    }
+  }
+}

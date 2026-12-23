@@ -1,0 +1,48 @@
+{
+  "_note": "Sample only. The business, people, prices and phone numbers are made up: swap every line for your own facts.",
+  "size": "5.5x11",
+  "deliveryMethod": "eddm",
+  "colors": {
+    "primary": "#12343B",
+    "accent": "#0FA3B1"
+  },
+  "business": {
+    "name": "Clearline Window Cleaning",
+    "phone": "(555) 555-0137",
+    "website": "clearline.example"
+  },
+  "front": {
+    "layout": "steps",
+    "headline": "Clean windows in three easy steps",
+    "steps": [
+      {
+        "title": "Text us a photo",
+        "text": "Front of the house is enough."
+      },
+      {
+        "title": "Get a price today",
+        "text": "One number, no surprises."
+      },
+      {
+        "title": "We clean, you relax",
+        "text": "Inside, outside and screens."
+      }
+    ],
+    "cta": "Text us a photo"
+  },
+  "back": {
+    "headline": "We're on your street this month",
+    "body": "When neighbors book the same day, we save the drive and pass it on.",
+    "offer": {
+      "value": "$25 off",
+      "label": "your first cleaning",
+      "expires": "June 30",
+      "code": "NEIGHBOR",
+      "terms": "New customers. Whole-house cleaning."
+    },
+    "qr": {
+      "url": "https://clearline.example/quote",
+      "label": "Get a price online"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "_note": "Sample only. The business, people, prices and phone numbers are made up: swap every line for your own facts.",
+  "size": "6x11",
+  "deliveryMethod": "targeted",
+  "colors": {
+    "primary": "#1D2B1F",
+    "accent": "#F2A900"
+  },
+  "business": {
+    "name": "Ridgeline Roofing",
+    "phone": "(555) 555-0110",
+    "website": "ridgelineroofing.example",
+    "license": "Roofing license 000000"
+  },
+  "front": {
+    "layout": "checklist",
+    "headline": "Five signs your roof needs a look",
+    "items": [
+      "Shingle grit in the gutters",
+      "Dark spots on an upstairs ceiling",
+      "Lifted or missing shingles",
+      "Daylight in the attic",
+      "A roof past its 20th birthday"
+    ],
+    "cta": "Ask for a free roof check"
+  },
+  "back": {
+    "headline": "See two or more? We'll check for free.",
+    "body": "A real roofer climbs up, takes photos and shows you what we found. If it's fine, we'll say so.",
+    "offer": {
+      "value": "Free",
+      "label": "roof check with photos",
+      "detail": "No sales pitch on the roof",
+      "terms": "Homes within our service area."
+    },
+    "qr": {
+      "url": "https://ridgelineroofing.example/check",
+      "label": "Book a roof check"
+    }
+  }
+}

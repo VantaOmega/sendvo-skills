@@ -1,0 +1,34 @@
+{
+  "_note": "Sample only. The business, people, prices and phone numbers are made up: swap every line for your own facts.",
+  "size": "6x9",
+  "deliveryMethod": "targeted",
+  "colors": { "primary": "#D9480F", "dark": "#1B2430" },
+  "business": {
+    "name": "Fairview Tire & Brake",
+    "phone": "(555) 555-0142",
+    "website": "fairviewtire.example",
+    "address": "88 Depot Road, Fairview",
+    "hours": "Monday to Saturday, 7:30 to 6"
+  },
+  "front": {
+    "layout": "big-offer",
+    "headline": "Ready for the first frost",
+    "offer": {
+      "value": "$80 off",
+      "label": "a set of four tires",
+      "expires": "November 30",
+      "terms": "Installed. One set per car."
+    },
+    "cta": "Call to hold a set",
+    "photo": { "templateId": "studio-auto-wheels" }
+  },
+  "back": {
+    "headline": "On by lunch",
+    "body": "Bring the car in at eight and it's ready by noon. We check the brakes while the wheels are off.",
+    "items": ["Mounted and balanced", "Old tires recycled", "Free rotation for a year"],
+    "qr": {
+      "url": "https://fairviewtire.example/tires",
+      "label": "See tires for your car"
+    }
+  }
+}
