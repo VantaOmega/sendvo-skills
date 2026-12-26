@@ -14,7 +14,7 @@
   },
   "front": {
     "layout": "folio",
-    "headline": "We just finished a patio on your street",
+    "headline": "We just finished a patio in Fairview",
     "subhead": "Want to see what yours could look like?",
     "offer": {
       "value": "$400 off",
@@ -32,7 +32,7 @@
   },
   "back": {
     "headline": "What you get",
-    "body": "We're working in {{property_city}} all month, so we can stop by any weekday.",
+    "body": "We're working in Fairview all month, so we can stop by any weekday.",
     "items": [
       "A drawing and a fixed price",
       "One crew from start to finish",
@@ -40,8 +40,7 @@
     ],
     "photo": false,
     "qr": {
-      "url": "https://greenacre.example/patios",
-      "label": "See more patios"
+      "url": "https://greenacre.example/patios"
     }
   }
 }

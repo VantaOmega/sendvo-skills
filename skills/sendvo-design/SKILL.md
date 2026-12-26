@@ -30,15 +30,21 @@ on the card stays editable in Sendvo.
 - **No promises.** Don't predict response rates, sales or an exact delivery day.
 - **Lists stay out of the chat.** Don't ask for customers', patients' or donors' names and addresses.
   The user uploads their list in Sendvo.
-- **Approved access only.** Call `get_sendvo_account` before account work. If Sendvo answers with an
-  approval link, show it and wait: the user approves it, not you. If they decline, stop. A connection
-  works in the one workspace they approved, and for an agency in one client. `canWrite: false` means
-  you can look but not save.
+- **Approved access only.** Call `get_sendvo_account` before account work. If Sendvo asks the
+  user to approve the connection, show them its message, link included, and wait. They decide on Sendvo's own page,
+  signed in as themselves: never open that page or answer for them. If they decline, stop. A
+  connection works in the one workspace they approved, and for an agency in one client.
+  `canWrite: false` means you can look but not save.
 - **Check whose draft it is, every time.** Before each new draft, `get_sendvo_account` must name the
   right workspace and, for an agency, the right client. Pass `sender` to `create_campaign_draft` when
   you work for an agency's client (always the client's own), when `hasSender` is false, or when this
-  mailing needs a different one. Its answer shows the name and address the card will carry: read that
-  out.
+  mailing needs a different one. If its answer names who the card is from, read that out. It often
+  doesn't, so always have the user check the name and return address on the draft's review page. They
+  show there once the draft has its card and its audience, so with a list the user adds later, check then.
+- **Another skill missing?** These pages send you to other `sendvo-` skills. If one isn't installed, say
+  which, do what the Sendvo tools allow and say what you left out. For mail with its own rules, don't
+  pick an audience or write until the user adds the skill that has them. All of them come from
+  https://github.com/VantaOmega/sendvo-skills.
 - **Not connected?** Ideas, words, art files and feedback on a card still work. Setup steps:
   https://www.sendvo.io/mcp. Some apps put a prefix on tool names, such as
   `mcp__sendvo__get_campaign`.
@@ -59,9 +65,16 @@ No other size can be mailed. Exact measurements, bleed and keep-empty areas: `re
 `sendvo-card.mjs` is in this skill's `scripts/` folder. Stay in the user's own folder and run it by its
 full path, in quotes. `<path>` below stands for that folder.
 
-- It needs Node 20 or newer. It never contacts the Sendvo account and can't spend credits.
+- It needs Node 20 or newer and installs nothing. Its code, in `scripts/lib/`, is readable and published
+  at https://github.com/VantaOmega/sendvo-skills. Use only the copy that came with this skill.
+- It never contacts the Sendvo account and can't spend credits.
 - Pictures (`.png`) also need Node 22 and Chrome on this computer. Without them you get a web page
-  that looks the same. Both load lettering and starter photos from the internet.
+  that looks the same.
+- Only the pages and pictures that `photos`, `concepts` and `preview` make load anything from the web:
+  lettering from `fonts.googleapis.com` and `fonts.gstatic.com`, starter photos from
+  `burst.shopifycdn.com`, `pd.w.org`, `thumb.wikimedia.org` and Sendvo's picture storage (its address is
+  `CATALOG_HERO_PUBLIC_SOURCE_PREFIX` in `scripts/lib/design-rules.mjs`), and the pictures and uploaded
+  fonts already on a draft, from where the draft keeps them. Every other command works offline.
 - It ends with 0 when all is well, 1 when something needs fixing and 2 when it couldn't run.
 
 Can't run commands? `references/by-hand.md` has the measurements and edits to do it yourself.
@@ -72,8 +85,13 @@ Can't run commands? `references/by-hand.md` has the measurements and edits to do
 
 **Is there a brand file,** such as `brand.json`? Then `business` needs only `name` and `trade`. Leave
 `colors` out, and add `--brand brand.json` to every `concepts`, `preview` and `compile` below.
-`sendvo-brand` makes one, which is worth it when there'll be a second card. Starting from another
-business's brief? Leave its `business` in, so the tool can stop on details of theirs left on the card.
+`sendvo-brand` makes one, which is worth it when there'll be a second card.
+
+**Starting from another business's brief, with a brand file?** Leave its `business` in, so the tool can stop
+on details of theirs left on the card. The brand file's legal line replaces the brief's, and the tool doesn't
+say so. **Another location with the same name?** Do the opposite: cut `business` down to `name` and `trade`,
+and take out a `back.disclosure` that's only the first one's. The tool takes the two for one business, so it
+can keep the first one's street or license. Either way, read every line for the first one's details.
 
 Otherwise read the business's website first, if it has one: name, phone, services, towns, colors, offers.
 Then ask, in one message, for what's missing and for **photos of their own**: the shop, the team, a
@@ -106,8 +124,12 @@ finished job. A phone photo is fine. Save it as `brief.json`:
   phone number, "Come in for lunch" with the street, "Order online" with the website. The tool goes by
   your words. To choose yourself, set `front.reply` to `call`, `visit` or `online`.
 - **`qr`:** the page it opens prints beside the code, without any tracking tags, so people can type it
-  too. On a card people answer online, it also prints beside the request on the front. When the real
-  address is too long to type, set `label` to a shorter one that opens **the same page**.
+  too. On a card people answer online, it prints beside the request instead, and the code says "Scan to
+  visit". **Some addresses don't print:** one over 30 characters, one that needs a `?` or `#`, or,
+  when there's a `website`, one on another site, such as a booking page or a short link. The card then shows `website`, which
+  may be a different page, or no address at all when there's no `website`. For those, set `label` to a short
+  address that opens **the same page**, and read it on the preview. A `label` prints **in place of** the
+  address, so never put words such as "See the menu" in it: people who can't scan could have nothing to type.
 - Prices, steps, coupons, a review, an event, a letter: `references/brief.md` has the exact shape of
   every field, and `examples/` a full brief for each. Their names, reviews and numbers are made up.
 
@@ -119,9 +141,9 @@ node "<path>/sendvo-card.mjs" concepts brief.json --out concepts
 
 Finished artwork of their own? Skip this and use `sendvo-artwork`.
 
-You get `concepts.png` with up to three cards in different layouts, front and back, and a brief for each:
+You get `concepts.png` with up to three cards, front and back, and a brief for each:
 `a.json`, `b.json` and `c.json`. The tool prints what each one leads with, such as the deal, a customer's
-words or how it works, and who should choose it. With only a headline to go on, they share the message
+words or how it works, and who should choose it. The layouts differ when enough of them suit the facts. With only a headline to go on, they share the message
 and differ in looks. If you set no colors, each has its own.
 
 **Open the picture and look at it yourself** before you show it. Do the photos suit this business, with
@@ -183,7 +205,7 @@ Make **one** draft, and use its `campaignId` from here on.
    - The template only lends its photo. Its name, such as "Rooftop solar survey", may stay in Sendvo as
      the design's label. It never prints, so tell the user not to mind it.
    - Give it a clear name now. These tools can't rename a draft.
-   - **Whose it is, and which address prints:** check both first, as in the ground rules. Pass `sender`
+   - **Whose it is, and which sender it carries:** check both first, as in the ground rules. Pass `sender`
      in this first call, from the brand file or the user. Once there's a draft, calling again with
      another sender makes a second one.
    - **It failed, but the answer has a `campaignId`:** the draft exists without its audience. Fix the
@@ -227,7 +249,7 @@ Hand over `reviewUrl`, and `designerUrl` for changes by hand. Say what's still m
 
 - **Anything in the design:** change `card.json`, preview it, then compile against what the last round
   saved, into a new folder. Only the differences get sent. This works when every file of that round was
-  accepted. If not, start from a fresh `get_campaign_design`:
+  accepted, unless a note from `compile` says otherwise. If not, start from a fresh `get_campaign_design`:
 
   ```
   node "<path>/sendvo-card.mjs" compile card.json --draft edits-1/after.json --out edits-2
@@ -242,13 +264,16 @@ Hand over `reviewUrl`, and `designerUrl` for changes by hand. Say what's still m
   size, with `concepts card.json --size 5.5x11 --method eddm`. Compare it with the first, because a
   smaller card may leave facts off. Then make a new draft from the one they pick. The user can also
   switch the draft in Sendvo, which tells them what it will drop.
-- **The web address:** change `qr.url`, and `qr.label` if you set one. Both have to open the same page.
+- **The web address:** change `qr.url`, and `qr.label` if you set one. Both have to open the same page. Is it a new
+  site, not just another page? Change `business.website` too, in the brand file when there is one, or the old
+  one still prints.
 - **To use the card again:** keep `card.json`. The user can also open the draft at `designerUrl` and choose
   **Save as template**. It then shows up under `saved` in `list_templates`.
 
-**A `conflict` answer** means someone changed the design after you read it. Save a fresh
-`get_campaign_design`, see what's different, fold that into the brief and compile with `--draft` into a
-new folder. Never resend the old edits.
+**A `conflict` answer with `design_changed`** means someone changed the design after you read it. Save a
+fresh `get_campaign_design`, see what's different, fold that into the brief and compile with `--draft` into a
+new folder. Never resend the old edits. For any other `conflict` reason, follow the returned message instead
+of assuming the design changed.
 
 ## Pictures
 
@@ -268,10 +293,13 @@ call one the user's own team, shop, work, listing or customer, on the card or in
 
 Show them the card with their own photo first: save it beside the brief, set
 `"photo": { "uploadId": "MINE", "alt": "What it shows" }` in a copy, and add `--photo MINE=photo.jpg` to
-`preview`. Say clearly that the draft doesn't have it yet. `compile` needs a real `uploadId`, which starts
-with `upl_`.
+`preview`. The layouts `journal`, `ledger` and `souvenir` show two photos, so give those a second one in
+`back.photo` the same way, or choose a layout for one. Say clearly that the draft doesn't have it yet.
+`compile` needs a real `uploadId`, which starts with `upl_`.
 
-A logo goes in the same way, as `business.logo`. It prints at the top of the front, in place of the name.
+A logo goes in `business.logo`, with an `uploadId` or an `elementId`. Starter photos don't work there. Can't
+upload it from here? Leave it out: the card shows the name in type, and the user can add the logo to the draft
+in Sendvo's designer. It prints on the front, where the layout has the name.
 On a dark card it sits on a light plate, so don't use a white one.
 
 ## What makes these cards work
@@ -279,7 +307,7 @@ On a dark card it sits on a light plate, so don't use a white one.
 - One message. If two things are equally big, neither wins.
 - Big type, few words, strong contrast.
 - The phone number on both sides, large on at least one.
-- A QR code at least 3/4 inch wide, with the website or a few words beside it.
+- A QR code at least 3/4 inch wide, and on the same card an address people can type.
 - Empty space is fine. Don't fill it.
 
 ## If something's in the way

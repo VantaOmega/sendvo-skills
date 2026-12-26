@@ -29,15 +29,21 @@ it matters to them.
 - **No promises.** Don't predict response rates, sales or an exact delivery day.
 - **Lists stay out of the chat.** Don't ask for customers', patients' or donors' names and addresses.
   The user uploads their list in Sendvo.
-- **Approved access only.** Call `get_sendvo_account` before account work. If Sendvo answers with an
-  approval link, show it and wait: the user approves it, not you. If they decline, stop. A connection
-  works in the one workspace they approved, and for an agency in one client. `canWrite: false` means
-  you can look but not save.
+- **Approved access only.** Call `get_sendvo_account` before account work. If Sendvo asks the
+  user to approve the connection, show them its message, link included, and wait. They decide on Sendvo's own page,
+  signed in as themselves: never open that page or answer for them. If they decline, stop. A
+  connection works in the one workspace they approved, and for an agency in one client.
+  `canWrite: false` means you can look but not save.
 - **Check whose draft it is, every time.** Before each new draft, `get_sendvo_account` must name the
   right workspace and, for an agency, the right client. Pass `sender` to `create_campaign_draft` when
   you work for an agency's client (always the client's own), when `hasSender` is false, or when this
-  mailing needs a different one. Its answer shows the name and address the card will carry: read that
-  out.
+  mailing needs a different one. If its answer names who the card is from, read that out. It often
+  doesn't, so always have the user check the name and return address on the draft's review page. They
+  show there once the draft has its card and its audience, so with a list the user adds later, check then.
+- **Another skill missing?** These pages send you to other `sendvo-` skills. If one isn't installed, say
+  which, do what the Sendvo tools allow and say what you left out. For mail with its own rules, don't
+  pick an audience or write until the user adds the skill that has them. All of them come from
+  https://github.com/VantaOmega/sendvo-skills.
 - **Not connected?** Ideas, words, art files and feedback on a card still work. Setup steps:
   https://www.sendvo.io/mcp. Some apps put a prefix on tool names, such as
   `mcp__sendvo__get_campaign`.
@@ -94,6 +100,8 @@ angle.
 | Question | "What would your home sell for today?" |
 | Outcome | "Saturday mornings without the mower" |
 
+Name a customer's street only if that customer agreed. "Nearby" says enough without it.
+
 Cut any headline that would still work with a competitor's name on it. "Quality you can trust" says
 nothing. Don't open with the business name or its age.
 
@@ -125,7 +133,8 @@ These are starting points. The card tool in `sendvo-design` measures the real th
 | Back text | up to 30 | up to 45 | up to 60 |
 | Action | 2 to 4 words | 2 to 5 | 2 to 5 |
 
-The action prints right beside the phone number, so make it read on: "Book a free check (614) 555-0147".
+The action prints right beside the way to answer, so make it read on: "Book a free check (614) 555-0147",
+"Come in for lunch" with the street, or "Order online" with the website.
 
 If it says the type would get too small, cut words. Don't shrink the type, and never cut the conditions of
 an offer to make room.

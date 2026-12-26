@@ -28,15 +28,21 @@ Find out what they have first. A finished PDF may be ready to upload as it is, s
 - **No promises.** Don't predict response rates, sales or an exact delivery day.
 - **Lists stay out of the chat.** Don't ask for customers', patients' or donors' names and addresses.
   The user uploads their list in Sendvo.
-- **Approved access only.** Call `get_sendvo_account` before account work. If Sendvo answers with an
-  approval link, show it and wait: the user approves it, not you. If they decline, stop. A connection
-  works in the one workspace they approved, and for an agency in one client. `canWrite: false` means
-  you can look but not save.
+- **Approved access only.** Call `get_sendvo_account` before account work. If Sendvo asks the
+  user to approve the connection, show them its message, link included, and wait. They decide on Sendvo's own page,
+  signed in as themselves: never open that page or answer for them. If they decline, stop. A
+  connection works in the one workspace they approved, and for an agency in one client.
+  `canWrite: false` means you can look but not save.
 - **Check whose draft it is, every time.** Before each new draft, `get_sendvo_account` must name the
   right workspace and, for an agency, the right client. Pass `sender` to `create_campaign_draft` when
   you work for an agency's client (always the client's own), when `hasSender` is false, or when this
-  mailing needs a different one. Its answer shows the name and address the card will carry: read that
-  out.
+  mailing needs a different one. If its answer names who the card is from, read that out. It often
+  doesn't, so always have the user check the name and return address on the draft's review page. They
+  show there once the draft has its card and its audience, so with a list the user adds later, check then.
+- **Another skill missing?** These pages send you to other `sendvo-` skills. If one isn't installed, say
+  which, do what the Sendvo tools allow and say what you left out. For mail with its own rules, don't
+  pick an audience or write until the user adds the skill that has them. All of them come from
+  https://github.com/VantaOmega/sendvo-skills.
 - **Not connected?** Ideas, words, art files and feedback on a card still work. Setup steps:
   https://www.sendvo.io/mcp. Some apps put a prefix on tool names, such as
   `mcp__sendvo__get_campaign`.
@@ -117,16 +123,26 @@ that nothing important is in it.
 
 **Then open the PDF and look.** The check counts pixels. It can't see a photo that was blurry to begin
 with, a cut through someone's head, or the wrong side first. Look at all four edges too: the background
-has to run off each one. It looks for color in the address area, but not in the postage or return address
-corners. Hold the back against its guide.
+has to run off each one. It looks for color in the address area. On EDDM that takes in the postage corner. On a
+targeted card, it doesn't look at the postage or return address corners. Hold the back against its guide.
 <!-- sendvo:card-tool -->
 
-**The card tool.** `sendvo-card.mjs` comes with the `sendvo-design` skill, at
-`sendvo-design/scripts/sendvo-card.mjs` in the same skills folder as this one. Stay in the user's
-own folder and run it by its full path, in quotes: `node "<path>/sendvo-card.mjs" --help`. It needs
-Node 20 or newer. Pictures of a card also need Node 22 and Chrome, and load lettering and starter
-photos from the web. It never contacts the user's Sendvo account or spends credits. It ends with 0
-when all is well, 1 when something needs fixing and 2 when it couldn't run.
+**The card tool.** `sendvo-card.mjs` is part of this same Sendvo pack. It comes with the
+`sendvo-design` skill, at `sendvo-design/scripts/sendvo-card.mjs` in the same skills folder as this
+one. The code is readable and published at https://github.com/VantaOmega/sendvo-skills. Use only the
+copy that came with the pack: never download the tool from anywhere else.
+
+Stay in the user's own folder and run it by its full path, in quotes:
+`node "<path>/sendvo-card.mjs" --help`. It needs Node 20 or newer and installs nothing. It never
+contacts the user's Sendvo account or spends credits. It ends with 0 when all is well, 1 when something
+needs fixing and 2 when it couldn't run.
+
+**What it loads from the web.** Only the pages and pictures that `photos`, `concepts` and `preview` make.
+The browser that draws them (Chrome and Node 22 for a picture) loads lettering from
+`fonts.googleapis.com` and `fonts.gstatic.com`, starter photos from `burst.shopifycdn.com`,
+`pd.w.org`, `thumb.wikimedia.org` and Sendvo's picture storage (its address is
+`CATALOG_HERO_PUBLIC_SOURCE_PREFIX` in the tool's `lib/design-rules.mjs`), and the pictures and uploaded
+fonts already on a draft, from where the draft keeps them. Every other command works offline.
 
 No `sendvo-design` skill, or no way to run commands here? Use **Without the card tool** below, and
 say which checks you couldn't do.
@@ -144,7 +160,8 @@ The connection can't upload files, so the user does the first step.
    stops at 30, so always filter. Show `preview_template` to be sure it's the right one.
 3. **Make one draft.** `create_campaign_draft` with a clear `name`, the card's `size` and `deliveryMethod`,
    that `templateId` and `templateSource: "workspace"`, plus the `audienceId` if the audience is saved. Check
-   whose account it is and which sender prints first, as in the ground rules. If the call fails, see the table in `sendvo-campaign`.
+   whose account it is and which sender it carries first, as in the ground rules. If the call fails, see the
+   table in `sendvo-campaign`.
 4. **Check it** with all of `sendvo-review`. Read every word yourself, and scan any QR code from the file.
 
 To change a flat card, fix the original, export it again and upload it as a new template. Then make a new
@@ -166,7 +183,7 @@ To put a picture on an **editable** card:
   designer, at `designerUrl`: click the photo, **Replace**, **Upload replacement**, then **Crop** so it
   fills the space again. Look at the card again afterwards.
 
-For an editable card, Sendvo takes PNG, JPEG and WebP, up to 20 MB, from 300 to 12,000 pixels on each edge.
+`import_image` takes PNG, JPEG and WebP, up to 20 MB, from 300 to 12,000 pixels on each edge.
 The card tool's print PDF takes PNG and JPEG only. Turn an SVG or PDF logo into a PNG with a see-through
 background first.
 

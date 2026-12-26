@@ -45,10 +45,18 @@ Sendvo prints the address and postage on the back. The front has no such areas.
 | 5.5x11 EDDM | Address and barcode panel, upper part | 577.5 | 10.5 | 336 | 199.5 | Keep empty |
 | 5.5x11 EDDM | Postage | 787.5 | 10.5 | 126 | 96.6 | Avoid |
 
-## Limits Sendvo checks
+## Limits
+
+Sendvo refuses or blocks a card that breaks one of these:
 
 - Up to 60 elements on each side and 40 operations in one `edit_campaign_design` call.
-- Text no smaller than 9.4 units (8 point). 13 or more reads comfortably in the hand.
-- Pictures: PNG, JPEG or WebP, up to 20 MB, 300 to 12,000 pixels on each edge. Aim for 300 pixels
-  per printed inch. Under 150 looks soft.
-- QR codes: 63 units (3/4 inch) or bigger, never rotated or flipped.
+- Text no smaller than 9.4 units (8 point).
+- A picture for `import_image`: PNG, JPEG or WebP, up to 20 MB, 300 to 12,000 pixels on each edge.
+- A QR code is never flipped.
+
+These are for a card that reads and scans well. Sendvo doesn't refuse a card that breaks one, so check
+them yourself:
+
+- A QR code is 63 units (3/4 inch) or bigger and never rotated. Phones struggle with a smaller one.
+- Text of 13 units or more reads comfortably in the hand.
+- A picture has 300 pixels per printed inch. Under 150 looks soft.

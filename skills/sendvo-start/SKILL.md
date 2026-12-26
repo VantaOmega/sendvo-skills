@@ -28,15 +28,21 @@ Get from "I want to send postcards" to one finished draft the user can approve i
 - **No promises.** Don't predict response rates, sales or an exact delivery day.
 - **Lists stay out of the chat.** Don't ask for customers', patients' or donors' names and addresses.
   The user uploads their list in Sendvo.
-- **Approved access only.** Call `get_sendvo_account` before account work. If Sendvo answers with an
-  approval link, show it and wait: the user approves it, not you. If they decline, stop. A connection
-  works in the one workspace they approved, and for an agency in one client. `canWrite: false` means
-  you can look but not save.
+- **Approved access only.** Call `get_sendvo_account` before account work. If Sendvo asks the
+  user to approve the connection, show them its message, link included, and wait. They decide on Sendvo's own page,
+  signed in as themselves: never open that page or answer for them. If they decline, stop. A
+  connection works in the one workspace they approved, and for an agency in one client.
+  `canWrite: false` means you can look but not save.
 - **Check whose draft it is, every time.** Before each new draft, `get_sendvo_account` must name the
   right workspace and, for an agency, the right client. Pass `sender` to `create_campaign_draft` when
   you work for an agency's client (always the client's own), when `hasSender` is false, or when this
-  mailing needs a different one. Its answer shows the name and address the card will carry: read that
-  out.
+  mailing needs a different one. If its answer names who the card is from, read that out. It often
+  doesn't, so always have the user check the name and return address on the draft's review page. They
+  show there once the draft has its card and its audience, so with a list the user adds later, check then.
+- **Another skill missing?** These pages send you to other `sendvo-` skills. If one isn't installed, say
+  which, do what the Sendvo tools allow and say what you left out. For mail with its own rules, don't
+  pick an audience or write until the user adds the skill that has them. All of them come from
+  https://github.com/VantaOmega/sendvo-skills.
 - **Not connected?** Ideas, words, art files and feedback on a card still work. Setup steps:
   https://www.sendvo.io/mcp. Some apps put a prefix on tool names, such as
   `mcp__sendvo__get_campaign`.
@@ -61,20 +67,30 @@ the same way.
 
 ### Approve access
 
-After the sign-in, the first Sendvo tool you call answers `approval_required` with a link that works
-for up to 15 minutes. Give the user the link and say what to pick there:
+Sendvo may ask the user to approve a new connection first. The first tool you call then answers
+`approval_required` with a message for them, which has a link to a page in Sendvo. Show them the message,
+link included, and wait.
+
+The decision is theirs. The link isn't a password or a key, and having it gives nobody access: the page
+opens only for the person who signed in to this connection, and nothing is allowed until they press
+**Approve access** there. Never open the page yourself, answer it for them, or put the link in a file, an
+email or another tool.
+
+Tell them what to pick:
 
 - **Workspace**, and for an agency the **Client** this work is for.
 - **Prepare**, so you can save audiences and make drafts. **View** can look things up, price an
   audience and read a design, but saves nothing.
 
-When they say it's approved, make the same call again. If the link ran out, that call answers with a
-new one. If they declined, stop and ask what they'd like instead.
+When they say it's approved, make the same call again. A request lasts up to 15 minutes. If it ran out,
+that call answers with a new message. If they declined, stop and ask what they'd like instead.
 
 **Stuck on that page?**
 
-- **It asks for a client and there's none to pick:** they add one on the **Clients** page in Sendvo.
-- **The workspace isn't listed:** they aren't a member of it. An owner or admin invites them.
+- **It asks for a client and there's none to pick:** someone adds one on the **Clients** page in Sendvo. If
+  the user's role can only look, they ask an owner or admin to.
+- **The workspace isn't listed:** they aren't an active member of it, or their role there can't use an
+  assistant. An owner or admin can check both.
 - **Only View is offered:** either the sign-in only allowed reading, so they connect again and allow
   changes, or their role in the workspace can't save, and an owner or admin can change that. Ask which
   role they have first.
@@ -104,8 +120,8 @@ it names one.
   connection can only look: they picked View, or the sign-in only allowed reading. They connect again,
   allow changes and pick Prepare. `role` means their own role in the workspace can't save, and an owner
   or admin can change it.
-- **The sender:** a draft prints a name and return address. `hasSender: false` means none is saved, so
-  ask for them before you get to that step.
+- **The sender:** every draft needs a name and return address. Targeted cards print it, EDDM cards don't.
+  `hasSender: false` means none is saved, so ask for them before you get to that step.
 - **No workspace:** they create one at https://app.sendvo.io first.
 - **They mail for clients:** go to `sendvo-agency` before you create anything.
 - **They've started already:** look at `list_campaigns` and `list_audiences`. Finish what's there
@@ -131,8 +147,9 @@ it names one.
 | A page for the QR code to open | `sendvo-landing-page` |
 | "Did it work?" | `sendvo-results` |
 
-If one of these isn't installed, do what the Sendvo tools allow and say what's missing. Designing a
-new card, picking routes to a budget and making print files need `sendvo-design`.
+If one of these isn't installed, do what the Sendvo tools allow and say what's missing. Drawing a
+new card, ranking mail routes automatically and making print files need `sendvo-design`. Without it, start
+from a starter in `list_templates`, and choose routes by hand with `sendvo-eddm-routes`.
 
 **Election, ballot or political mail** has its own legal notices and deadlines. These skills don't
 cover it, so say so before any work starts.
@@ -145,7 +162,7 @@ This choice decides the sizes, so make it early.
 |---|---|---|
 | Goes to | Homes that match rules you set, or the user's own list | Every address on the mail routes you pick |
 | Best when | Only some homes fit: home age, value, a recent sale | Nearly everyone nearby could buy: food, fitness, shops, cleaning |
-| Addressed to | The owner, at their mailing address, which may be somewhere else | The home or business itself, renters included |
+| Addressed to | The owner, at their mailing address, which may be somewhere else. For the user's own list, the people and addresses on it | The home or business itself, renters included |
 | Sizes | 4x6, 6x9, 6x11 | 5.5x11 |
 | Can greet people by name | Yes | No |
 | Smallest mailing | Check the draft | 200 cards |
@@ -157,9 +174,10 @@ Sendvo has no mail routes for the area, a circle is the way left: say that first
 
 ## The short path
 
-You need three other skills for a first mailing: `sendvo-design` for the card, one for who gets it
+Three other skills help with a first mailing: `sendvo-design` for the card, one for who gets it
 (`sendvo-audience`, `sendvo-eddm-routes` or `sendvo-your-list`), and `sendvo-review` before you hand it
-over. Open another only when you get stuck on its part.
+over. Without one of them, do its step with the Sendvo tools, as section 3 says. Open another only when
+you get stuck on its part.
 
 **Look first, then ask once.** If they gave a website, read it for the business name, phone, services,
 towns and colors. Then ask, in one message, only for what's still missing. Often that's three things:
@@ -176,9 +194,10 @@ step to step. Don't start a new questionnaire at each one.
    it, from the template the chosen card names, and put the design in. For a list they'll upload, make
    the draft without an audience: they add the list to it in Sendvo. Use that `campaignId` for
    everything after.
-5. **Check.** Run all of `sendvo-review`. `readyForReview` is true, the print check is there and clear,
-   anyone who must be left out is settled, and the total is inside the budget. Then the user reads out
-   the phone, dates, offer and return address, calls the number and scans the code.
+5. **Check.** Run all of `sendvo-review`. If it isn't installed, read the draft with `get_campaign`.
+   `readyForReview` is true, the print check is there and clear, anyone who must be left out is settled,
+   and the total is inside the budget. Then the user looks at both sides, reads out the phone, dates and
+   offer, checks the return address on the review page, calls the number and scans the code.
 6. **Hand over.** Give the review link, the number of cards and the credits. The user sends it.
 
 ## What the connection can't do
@@ -190,8 +209,8 @@ Say so early if one of these matters:
 - Letters. The connection prepares postcards.
 - Take a photo or logo from a file outside ChatGPT. `sendvo-artwork` has two ways around it.
 - Turn an address into map coordinates. `sendvo-audience` has two ways to look them up.
-- Change an audience that's already saved, or swap the one on a draft. You save a new one, and the user
-  changes it on the draft in Sendvo.
+- Change an audience that's already saved. You can save a new one and replace the audience on a draft after
+  the user confirms the swap.
 - Save a design as a template, or the business's colors and contact details. `sendvo-brand` keeps those
   in a file the card tool reads.
 - Move to another workspace or client without a new approval.

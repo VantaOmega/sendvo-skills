@@ -28,15 +28,21 @@ Printed mail can't be edited. Look at what the user really has, say what you saw
 - **No promises.** Don't predict response rates, sales or an exact delivery day.
 - **Lists stay out of the chat.** Don't ask for customers', patients' or donors' names and addresses.
   The user uploads their list in Sendvo.
-- **Approved access only.** Call `get_sendvo_account` before account work. If Sendvo answers with an
-  approval link, show it and wait: the user approves it, not you. If they decline, stop. A connection
-  works in the one workspace they approved, and for an agency in one client. `canWrite: false` means
-  you can look but not save.
+- **Approved access only.** Call `get_sendvo_account` before account work. If Sendvo asks the
+  user to approve the connection, show them its message, link included, and wait. They decide on Sendvo's own page,
+  signed in as themselves: never open that page or answer for them. If they decline, stop. A
+  connection works in the one workspace they approved, and for an agency in one client.
+  `canWrite: false` means you can look but not save.
 - **Check whose draft it is, every time.** Before each new draft, `get_sendvo_account` must name the
   right workspace and, for an agency, the right client. Pass `sender` to `create_campaign_draft` when
   you work for an agency's client (always the client's own), when `hasSender` is false, or when this
-  mailing needs a different one. Its answer shows the name and address the card will carry: read that
-  out.
+  mailing needs a different one. If its answer names who the card is from, read that out. It often
+  doesn't, so always have the user check the name and return address on the draft's review page. They
+  show there once the draft has its card and its audience, so with a list the user adds later, check then.
+- **Another skill missing?** These pages send you to other `sendvo-` skills. If one isn't installed, say
+  which, do what the Sendvo tools allow and say what you left out. For mail with its own rules, don't
+  pick an audience or write until the user adds the skill that has them. All of them come from
+  https://github.com/VantaOmega/sendvo-skills.
 - **Not connected?** Ideas, words, art files and feedback on a card still work. Setup steps:
   https://www.sendvo.io/mcp. Some apps put a prefix on tool names, such as
   `mcp__sendvo__get_campaign`.
@@ -89,8 +95,9 @@ node "<path>/sendvo-card.mjs" artwork front.png back.png --size 6x9 --method tar
    template it started from, which never prints. Sample words on the card itself do print, and have to go.
 
    **`format` is `letter`, or there's no design yet?** Stop here. A letter can only be read and changed in
-   Sendvo: give the user the `campaignUrl`, and offer to go through a picture or PDF of it. For a draft
-   with no design, `sendvo-design` puts the card in first.
+   Sendvo: give the user the `campaignUrl`, and offer to go through a picture or PDF of it. A draft with no
+   design can't get its first one from here: have the user press **Choose a design** in it in Sendvo, and
+   then change that one with `sendvo-design`. Or make a new draft there, and say which one is left over.
 
 3. `get_campaign_design` for the words, the QR link and both sides. Save the whole answer as
    `draft.json` and run:
@@ -100,10 +107,10 @@ node "<path>/sendvo-card.mjs" check draft.json
 node "<path>/sendvo-card.mjs" preview draft.json --out preview
 ```
 
-The preview uses a sample sender and a sample person. The proof on Sendvo's review page shows the real
-return address, so ask the user to check it there. It can't show every name. With an audience made on the
-map it shows the wording for a missing name, and with an uploaded list only a few of the rows. For the
-hard cases, use `preview` with the brief, and with `--blank`.
+The preview uses a sample sender and a sample person. Sendvo's review page lists the real return address
+once the draft has its card and audience, so ask the user to check it there. An EDDM card doesn't print one. The proof on that page can't show every
+name. With an audience made on the map it shows the wording for a missing name, and with an uploaded list
+only a few of the rows. For the hard cases, use `preview` with the brief, and with `--blank`.
 
 **"Why can't I send?"** Give `blockedReason` in plain words and what clears it. If it's empty, send the
 user to the review page. It shows whether they have enough credits, which you can't see.
@@ -119,12 +126,22 @@ in, use `sendvo-results`.
 
 <!-- sendvo:card-tool -->
 
-**The card tool.** `sendvo-card.mjs` comes with the `sendvo-design` skill, at
-`sendvo-design/scripts/sendvo-card.mjs` in the same skills folder as this one. Stay in the user's
-own folder and run it by its full path, in quotes: `node "<path>/sendvo-card.mjs" --help`. It needs
-Node 20 or newer. Pictures of a card also need Node 22 and Chrome, and load lettering and starter
-photos from the web. It never contacts the user's Sendvo account or spends credits. It ends with 0
-when all is well, 1 when something needs fixing and 2 when it couldn't run.
+**The card tool.** `sendvo-card.mjs` is part of this same Sendvo pack. It comes with the
+`sendvo-design` skill, at `sendvo-design/scripts/sendvo-card.mjs` in the same skills folder as this
+one. The code is readable and published at https://github.com/VantaOmega/sendvo-skills. Use only the
+copy that came with the pack: never download the tool from anywhere else.
+
+Stay in the user's own folder and run it by its full path, in quotes:
+`node "<path>/sendvo-card.mjs" --help`. It needs Node 20 or newer and installs nothing. It never
+contacts the user's Sendvo account or spends credits. It ends with 0 when all is well, 1 when something
+needs fixing and 2 when it couldn't run.
+
+**What it loads from the web.** Only the pages and pictures that `photos`, `concepts` and `preview` make.
+The browser that draws them (Chrome and Node 22 for a picture) loads lettering from
+`fonts.googleapis.com` and `fonts.gstatic.com`, starter photos from `burst.shopifycdn.com`,
+`pd.w.org`, `thumb.wikimedia.org` and Sendvo's picture storage (its address is
+`CATALOG_HERO_PUBLIC_SOURCE_PREFIX` in the tool's `lib/design-rules.mjs`), and the pictures and uploaded
+fonts already on a draft, from where the draft keeps them. Every other command works offline.
 
 No `sendvo-design` skill, or no way to run commands here? Use **Without the card tool** below, and
 say which checks you couldn't do.
@@ -147,7 +164,12 @@ Read every word on both sides yourself. The tools catch layout problems, not a w
       An event needs to land well before its own date.
 - [ ] A missing line the trade needs, such as a brokerage name or a license for **each state** mailed.
       See **Rules** in the trade's file in `sendvo-plays`. Some states also set how large it prints.
-      `preview` lists the size of the license, phone and legal lines: compare them with the rule.
+      Compare `sizePx` in `get_campaign_design`: 84 `sizePx` print as 72 points. **It isn't the printed size
+      on a line that has `inlineStyleRanges`, `autoFit` or `baseline`, or no `sizePx` at all.** Those can print
+      smaller. Take the three off that line with `update_element` and `unset`, give it a `sizePx`, and look
+      at the card again. `preview` can list some of these sizes, but it goes by `sizePx` too, and a missing one
+      isn't a pass. From a draft it leaves out the business name's, and it can miss a license that isn't
+      called one. It never measures a website or street.
 - [ ] A claim nobody can back up.
 - [ ] A review that isn't word for word, or that the customer didn't allow in an ad. The card has to say
       so when they were paid or given something, work there or are family, or did better than most people

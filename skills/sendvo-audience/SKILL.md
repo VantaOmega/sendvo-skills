@@ -28,15 +28,21 @@ Turn "people like my best customers" into rules Sendvo can count, then save them
 - **No promises.** Don't predict response rates, sales or an exact delivery day.
 - **Lists stay out of the chat.** Don't ask for customers', patients' or donors' names and addresses.
   The user uploads their list in Sendvo.
-- **Approved access only.** Call `get_sendvo_account` before account work. If Sendvo answers with an
-  approval link, show it and wait: the user approves it, not you. If they decline, stop. A connection
-  works in the one workspace they approved, and for an agency in one client. `canWrite: false` means
-  you can look but not save.
+- **Approved access only.** Call `get_sendvo_account` before account work. If Sendvo asks the
+  user to approve the connection, show them its message, link included, and wait. They decide on Sendvo's own page,
+  signed in as themselves: never open that page or answer for them. If they decline, stop. A
+  connection works in the one workspace they approved, and for an agency in one client.
+  `canWrite: false` means you can look but not save.
 - **Check whose draft it is, every time.** Before each new draft, `get_sendvo_account` must name the
   right workspace and, for an agency, the right client. Pass `sender` to `create_campaign_draft` when
   you work for an agency's client (always the client's own), when `hasSender` is false, or when this
-  mailing needs a different one. Its answer shows the name and address the card will carry: read that
-  out.
+  mailing needs a different one. If its answer names who the card is from, read that out. It often
+  doesn't, so always have the user check the name and return address on the draft's review page. They
+  show there once the draft has its card and its audience, so with a list the user adds later, check then.
+- **Another skill missing?** These pages send you to other `sendvo-` skills. If one isn't installed, say
+  which, do what the Sendvo tools allow and say what you left out. For mail with its own rules, don't
+  pick an audience or write until the user adds the skill that has them. All of them come from
+  https://github.com/VantaOmega/sendvo-skills.
 - **Not connected?** Ideas, words, art files and feedback on a card still work. Setup steps:
   https://www.sendvo.io/mcp. Some apps put a prefix on tool names, such as
   `mcp__sendvo__get_campaign`.
@@ -206,13 +212,15 @@ replacement.
 
 ## Then
 
-Check whose account it is and which sender prints (the ground rules above), then pass the `audienceId`
+Check whose account it is and which sender the draft carries (the ground rules above), then pass the `audienceId`
 to `create_campaign_draft`. If there's a draft with **no** audience yet, use
 `attach_audience_to_campaign`. That picks the homes for the draft.
 
-**The draft already has another audience?** Sendvo refuses to swap it from here. The user opens the draft's
-`campaignUrl` and changes the audience there. Then read the draft again: the name, cards and credits should
-be the new ones.
+**The draft already has another audience?** Call `attach_audience_to_campaign`. Sendvo leaves the draft
+unchanged and returns a `confirm_removal` answer with a question to ask and a `replaceConfirmation` code. The
+question names the new audience, and the old one too when Sendvo can. Ask the user to confirm. Only if they
+agree, call `attach_audience_to_campaign` again with that `replaceConfirmation`, then read the draft again
+to confirm the new name, cards and credits.
 
 **The list takes a moment to build.** If `get_campaign` shows no cards, or fewer than you counted, wait a
 minute and read it again before you tell anyone the total. Their owners' mailing addresses are looked up

@@ -29,15 +29,21 @@ whole route gets the card.
 - **No promises.** Don't predict response rates, sales or an exact delivery day.
 - **Lists stay out of the chat.** Don't ask for customers', patients' or donors' names and addresses.
   The user uploads their list in Sendvo.
-- **Approved access only.** Call `get_sendvo_account` before account work. If Sendvo answers with an
-  approval link, show it and wait: the user approves it, not you. If they decline, stop. A connection
-  works in the one workspace they approved, and for an agency in one client. `canWrite: false` means
-  you can look but not save.
+- **Approved access only.** Call `get_sendvo_account` before account work. If Sendvo asks the
+  user to approve the connection, show them its message, link included, and wait. They decide on Sendvo's own page,
+  signed in as themselves: never open that page or answer for them. If they decline, stop. A
+  connection works in the one workspace they approved, and for an agency in one client.
+  `canWrite: false` means you can look but not save.
 - **Check whose draft it is, every time.** Before each new draft, `get_sendvo_account` must name the
   right workspace and, for an agency, the right client. Pass `sender` to `create_campaign_draft` when
   you work for an agency's client (always the client's own), when `hasSender` is false, or when this
-  mailing needs a different one. Its answer shows the name and address the card will carry: read that
-  out.
+  mailing needs a different one. If its answer names who the card is from, read that out. It often
+  doesn't, so always have the user check the name and return address on the draft's review page. They
+  show there once the draft has its card and its audience, so with a list the user adds later, check then.
+- **Another skill missing?** These pages send you to other `sendvo-` skills. If one isn't installed, say
+  which, do what the Sendvo tools allow and say what you left out. For mail with its own rules, don't
+  pick an audience or write until the user adds the skill that has them. All of them come from
+  https://github.com/VantaOmega/sendvo-skills.
 - **Not connected?** Ideas, words, art files and feedback on a card still work. Setup steps:
   https://www.sendvo.io/mcp. Some apps put a prefix on tool names, such as
   `mcp__sendvo__get_campaign`.
@@ -95,8 +101,10 @@ whole route gets the card.
    with a van. To drop one, estimate and save the new set under its own name: a saved one can't be changed
    from here.
 9. **Put it on the draft.** Pass the `audienceId` to `create_campaign_draft`, or to
-   `attach_audience_to_campaign` for a draft with **no** audience yet. Once a draft has one, only the user
-   can swap it, at its `campaignUrl`. Read the draft's cards and credits again afterward.
+   `attach_audience_to_campaign` for an existing draft. If the draft already has another audience, Sendvo leaves
+   it unchanged and returns `confirm_removal` with a `replaceConfirmation` code: ask the user first, and only
+   call `attach_audience_to_campaign` again with that `replaceConfirmation` if they agree. Read the draft's
+   cards and credits again afterward.
 
 If the budget is under 200 cards, offer a smaller targeted mailing (`sendvo-audience`).
 
@@ -107,19 +115,29 @@ same thing again fails again, and starting over leaves a second draft behind.
 
 1. Read that draft with `get_campaign`. It should have no audience.
 2. Call `attach_audience_to_campaign` with the same two ids. This answer gives the real reason.
-3. Fix that and nothing else. Often it's the type: `residential` or `business` can be counted and saved but
-   not mailed yet. **Stop and ask** before you switch to `all`, because it changes who gets the card.
-   Then estimate again and check it like the first time: the new cards and credits, the map, 200 cards
+3. Fix that and nothing else. If it says homes only or businesses only (`residential` or `business`) isn't
+   available, every address is the way left. **Stop and ask** before you switch to `all`, because it changes
+   who gets the card. Then estimate again and check it like the first time: the new cards and credits, the map, 200 cards
    or more, and no more than 5,000 to one ZIP code. Show them, get a yes, and save under a new name.
 4. Attach the new audience to **the same draft**.
 <!-- sendvo:card-tool -->
 
-**The card tool.** `sendvo-card.mjs` comes with the `sendvo-design` skill, at
-`sendvo-design/scripts/sendvo-card.mjs` in the same skills folder as this one. Stay in the user's
-own folder and run it by its full path, in quotes: `node "<path>/sendvo-card.mjs" --help`. It needs
-Node 20 or newer. Pictures of a card also need Node 22 and Chrome, and load lettering and starter
-photos from the web. It never contacts the user's Sendvo account or spends credits. It ends with 0
-when all is well, 1 when something needs fixing and 2 when it couldn't run.
+**The card tool.** `sendvo-card.mjs` is part of this same Sendvo pack. It comes with the
+`sendvo-design` skill, at `sendvo-design/scripts/sendvo-card.mjs` in the same skills folder as this
+one. The code is readable and published at https://github.com/VantaOmega/sendvo-skills. Use only the
+copy that came with the pack: never download the tool from anywhere else.
+
+Stay in the user's own folder and run it by its full path, in quotes:
+`node "<path>/sendvo-card.mjs" --help`. It needs Node 20 or newer and installs nothing. It never
+contacts the user's Sendvo account or spends credits. It ends with 0 when all is well, 1 when something
+needs fixing and 2 when it couldn't run.
+
+**What it loads from the web.** Only the pages and pictures that `photos`, `concepts` and `preview` make.
+The browser that draws them (Chrome and Node 22 for a picture) loads lettering from
+`fonts.googleapis.com` and `fonts.gstatic.com`, starter photos from `burst.shopifycdn.com`,
+`pd.w.org`, `thumb.wikimedia.org` and Sendvo's picture storage (its address is
+`CATALOG_HERO_PUBLIC_SOURCE_PREFIX` in the tool's `lib/design-rules.mjs`), and the pictures and uploaded
+fonts already on a draft, from where the draft keeps them. Every other command works offline.
 
 No `sendvo-design` skill, or no way to run commands here? Use **Without the card tool** below, and
 say which checks you couldn't do.
@@ -137,8 +155,8 @@ say which checks you couldn't do.
 | `businesses` | Selling to other businesses | Business addresses |
 
 **Who on the route gets it.** Use `--type all`, homes and businesses, unless they ask for only one.
-Homes only or businesses only may be refused when it goes on the draft, even after it's counted and
-saved, so say that before you plan a budget around it.
+Sendvo may refuse homes only or businesses only, sometimes only when it goes on the draft, after counting
+and saving it. Say that before you plan a budget around it.
 
 **Housing, lending, insurance and job ads: always add `--regulated`.** It leaves income and children out
 of the ranking, so pick another goal than `families` or `higher-income`. It doesn't make the campaign

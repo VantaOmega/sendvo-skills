@@ -15,7 +15,7 @@
     "layout": "letter",
     "letter": {
       "greeting": "Hi {{first_name}},",
-      "body": "I'm Marcus. I buy and fix up houses in Fairview, and I'd like to buy yours on {{property_line1}}.\nI pay cash, take it as is, and close when it suits you. If you've thought about selling, call or text me.",
+      "body": "I'm Marcus. I buy and fix up houses in Fairview, and I'd like to buy yours.\nI pay cash, take it as is, and close when it suits you. If you've thought about selling, call or text me.",
       "signature": "Marcus",
       "title": "Owner, Reed Homes"
     },
@@ -28,8 +28,7 @@
       "Pick your closing date"
     ],
     "qr": {
-      "url": "https://reedhomes.example/hello",
-      "label": "Say hello"
+      "url": "https://reedhomes.example/hello"
     }
   }
 }

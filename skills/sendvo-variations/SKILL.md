@@ -29,15 +29,21 @@ changed, so the set stays consistent.
 - **No promises.** Don't predict response rates, sales or an exact delivery day.
 - **Lists stay out of the chat.** Don't ask for customers', patients' or donors' names and addresses.
   The user uploads their list in Sendvo.
-- **Approved access only.** Call `get_sendvo_account` before account work. If Sendvo answers with an
-  approval link, show it and wait: the user approves it, not you. If they decline, stop. A connection
-  works in the one workspace they approved, and for an agency in one client. `canWrite: false` means
-  you can look but not save.
+- **Approved access only.** Call `get_sendvo_account` before account work. If Sendvo asks the
+  user to approve the connection, show them its message, link included, and wait. They decide on Sendvo's own page,
+  signed in as themselves: never open that page or answer for them. If they decline, stop. A
+  connection works in the one workspace they approved, and for an agency in one client.
+  `canWrite: false` means you can look but not save.
 - **Check whose draft it is, every time.** Before each new draft, `get_sendvo_account` must name the
   right workspace and, for an agency, the right client. Pass `sender` to `create_campaign_draft` when
   you work for an agency's client (always the client's own), when `hasSender` is false, or when this
-  mailing needs a different one. Its answer shows the name and address the card will carry: read that
-  out.
+  mailing needs a different one. If its answer names who the card is from, read that out. It often
+  doesn't, so always have the user check the name and return address on the draft's review page. They
+  show there once the draft has its card and its audience, so with a list the user adds later, check then.
+- **Another skill missing?** These pages send you to other `sendvo-` skills. If one isn't installed, say
+  which, do what the Sendvo tools allow and say what you left out. For mail with its own rules, don't
+  pick an audience or write until the user adds the skill that has them. All of them come from
+  https://github.com/VantaOmega/sendvo-skills.
 - **Not connected?** Ideas, words, art files and feedback on a card still work. Setup steps:
   https://www.sendvo.io/mcp. Some apps put a prefix on tool names, such as
   `mcp__sendvo__get_campaign`.
@@ -46,12 +52,22 @@ changed, so the set stays consistent.
 
 <!-- sendvo:card-tool -->
 
-**The card tool.** `sendvo-card.mjs` comes with the `sendvo-design` skill, at
-`sendvo-design/scripts/sendvo-card.mjs` in the same skills folder as this one. Stay in the user's
-own folder and run it by its full path, in quotes: `node "<path>/sendvo-card.mjs" --help`. It needs
-Node 20 or newer. Pictures of a card also need Node 22 and Chrome, and load lettering and starter
-photos from the web. It never contacts the user's Sendvo account or spends credits. It ends with 0
-when all is well, 1 when something needs fixing and 2 when it couldn't run.
+**The card tool.** `sendvo-card.mjs` is part of this same Sendvo pack. It comes with the
+`sendvo-design` skill, at `sendvo-design/scripts/sendvo-card.mjs` in the same skills folder as this
+one. The code is readable and published at https://github.com/VantaOmega/sendvo-skills. Use only the
+copy that came with the pack: never download the tool from anywhere else.
+
+Stay in the user's own folder and run it by its full path, in quotes:
+`node "<path>/sendvo-card.mjs" --help`. It needs Node 20 or newer and installs nothing. It never
+contacts the user's Sendvo account or spends credits. It ends with 0 when all is well, 1 when something
+needs fixing and 2 when it couldn't run.
+
+**What it loads from the web.** Only the pages and pictures that `photos`, `concepts` and `preview` make.
+The browser that draws them (Chrome and Node 22 for a picture) loads lettering from
+`fonts.googleapis.com` and `fonts.gstatic.com`, starter photos from `burst.shopifycdn.com`,
+`pd.w.org`, `thumb.wikimedia.org` and Sendvo's picture storage (its address is
+`CATALOG_HERO_PUBLIC_SOURCE_PREFIX` in the tool's `lib/design-rules.mjs`), and the pictures and uploaded
+fonts already on a draft, from where the draft keeps them. Every other command works offline.
 
 No `sendvo-design` skill, or no way to run commands here? Use **Without the card tool** below, and
 say which checks you couldn't do.
@@ -64,6 +80,9 @@ layout. Preview it and compare the two before going further.
   both sides.
 - **A card uploaded as a finished PDF** can't be changed this way. Go back to the original file
   (`sendvo-artwork`).
+- **A picture written as an `elementId`** is only on that one draft, so the tool names no template to start a
+  new draft from. Put the picture's `uploadId` there instead, or have the user upload the original again
+  (**Pictures** in `sendvo-design`). No original? For the same size, use **Save as template**, as below.
 
 ## Same size, new words
 
@@ -73,7 +92,7 @@ For another town, offer or month, or the next card in a series.
 2. **Preview it.** Longer words can print smaller or move to the back, so look again at both sides. The
    `Draft:` line names the template to start from. It's the same one while the photo stays.
 3. **Make a new draft** from that template, with its own name, and put this version's card in
-   (`sendvo-design`, steps 4 and 5). Check whose account it is and which sender prints again, as for any new
+   (`sendvo-design`, steps 4 and 5). Check whose account it is and which sender it carries again, as for any new
    draft. Don't change the first draft into the second: you'd lose the first.
 
 **No offer on this one?** A thank-you or an announcement, say. Take `offer` or `offers` out of the brief. If
@@ -98,11 +117,13 @@ goes out as well. If it replaces it, say which draft is the spare, so nobody sen
    node "<path>/sendvo-card.mjs" concepts card.json --size 6x11 --method targeted --out six-by-eleven
    ```
 
-   The tool lays the card out again. It doesn't stretch it. You get up to three in the same colors: card A
-   keeps the layout, the others show other ways to fill the new size. A starter photo belongs to one size, so when
-   the old one doesn't come in the new size the cards show others like it. The user's own photo stays.
+   The tool lays the card out again. It doesn't stretch it. You get up to three. Card A keeps the layout if it
+   fits the new size, and the tool says when it doesn't. The others show other ways to fill it. The colors
+   stay the same only when the brief has `colors` or a `palette`. A starter photo belongs to one size, so when
+   the old one doesn't come in the new size the cards show others like it. The user's own photo stays,
+   but of two, such as a before and after, a layout with room for one drops the other. So count the photos.
 2. **Compare it with the first card, fact by fact:** the offer and its conditions, dates, license and legal
-   lines, services, review, photos. The tool lists what it moved or left off. Don't show the user a version
+   lines, services, review, photos. The tool lists the words it moved or left off. Don't show the user a version
    that lost something it needs.
 3. **Smaller:** cut words. A 4x6 holds a headline, an offer and a phone number, not six bullet points.
    **Bigger:** don't add things just because they fit. Let the picture and headline grow.
@@ -132,9 +153,13 @@ More than about five? Make one, get it approved, then do the rest.
 
 **Different clients, locations or agents?** Names, phones, licenses and return addresses change too. Give each
 one its own brand file (`sendvo-brand`) and draw the same card with `--brand` for each. For a one-time job a
-temporary file is enough. Two branches of one business need two files. Leave the first one's `business` in
-the brief, so the tool can stop on details of theirs left on the card. Then compare every fact that prints
-with that client's own row, because the tool can't know whose offer, review or photo it is. `sendvo-agency` has the sheet that keeps them apart.
+temporary file is enough. Leave the first one's `business` in the brief, so the tool can stop on details of
+theirs left on the card. A legal line in the file replaces the brief's, and the tool doesn't say so: if a card
+needs both, put both in a copy of that file. **Two locations with the same name** need two files, and the other way around: cut
+the brief's `business` down to `name` and `trade`, and take out a `back.disclosure` that's only the first
+one's. The tool takes them for one business, so it can keep the first one's street when the second file has
+none. Then compare every fact that prints with that client's or location's own row, because the tool can't
+know whose offer, review or photo it is. `sendvo-agency` has the sheet that keeps them apart.
 
 ## The next card in a series
 

@@ -4,14 +4,20 @@ A JSON file with the facts for one card. Leave out what you don't have, or leave
 beats filler. Keys starting with `_` are notes to yourself.
 
 A misspelled field gets an error, and so does one the chosen layout has no room for. Nothing you wrote
-goes missing quietly.
+goes missing quietly, except a legal line when a brand file for another business brings its own
+(`disclosure`, below).
 
 **With a brand file** (`--brand brand.json`, made by `sendvo-brand`), `business` needs only `name`, and
-`trade` to choose photos. Leave out `colors`. The file fills in the rest, along with the return address
-on the preview and any legal line for the back. Its details win over the ones in the brief, and the tool
-says so. **Reusing another business's brief?** Leave its `business` as it is: the tool then stops on that
-name, phone, website or address anywhere else on the card. It can't know the rest, so check the offer,
-the review, the photo and the QR link yourself.
+`trade` to choose photos. Leave out `colors`. The file fills in the rest, along with any legal line for the
+back and, on a targeted card, the return address on the preview. Its details win over the ones in the brief.
+For the same business, the tool names a changed phone, website, address or license, but not hours, colors, a
+logo or a website that only got a page added or taken off (`example.com` and `example.com/book`). What the file leaves
+out can stay as the brief has it, so for another location with the same name, cut `business` down to `name`
+and `trade` first, and take out a `back.disclosure` that's only the first one's. Then read every line for
+the first one's details. **Reusing another business's brief?** Leave its `business` as it is: the tool then
+stops where that exact name, phone, website or address is anywhere else on the card. It misses a short form
+of the name, one with `'s`, and one of only one or two letters, such as "AC". It can miss a website with a `?` in it. Read every line for the old
+name, and check the offer, the review, the photo and the QR link yourself.
 
 ## Top level
 
@@ -20,7 +26,7 @@ the review, the photo and the QR link yourself.
 | `size`, `deliveryMethod` | `4x6`, `6x9` or `6x11` with `targeted`. `5.5x11` with `eddm`. |
 | `colors` | The business's own: `primary` (required), `accent`, `dark`, `light`, each `#RRGGBB`. The tool adjusts a shade when words on it would be hard to read. |
 | `palette` | Or a ready-made set for a business with no colors, by name (`layouts.md`). Never both. With neither, `concepts` gives each card its own. |
-| `business` | `name` (required), `phone`, `website`, `address`, `hours`, `license`, all text, and `logo`, a picture that prints on the front in place of the name. It needs a phone or a website, so people can reply. `trade`, such as "pet groomer", chooses the photos and never prints. A bare license number gets "License" in front of it. |
+| `business` | `name` (required), `phone`, `website`, `address`, `hours`, `license`, all text, and `logo`, a picture that prints on the front in place of the name. It needs a phone or a website, so people can reply. The website prints without `https://` and a last `/`, but with everything else, so leave out tracking tags such as `?utm_source=`. `trade`, such as "pet groomer", chooses the photos and never prints. A bare license number gets "License" in front of it. |
 | `language` | `es` for a card in Spanish. It changes the few words the card adds by itself, such as "Expires". You write all the others. |
 | `style` | Only for a layout made for one kind of content, such as `coupons`: the name of the layout it borrows its type and shapes from |
 | `listColumns` | Columns of the user's own list that the card prints, each with a made-up sample for the preview: `{ "Dog name": "Biscuit" }`. See Names. |
@@ -29,10 +35,10 @@ the review, the photo and the QR link yourself.
 
 | Field | Shape |
 |---|---|
-| `layout` | A name from `layouts.md`. Leave it out for `concepts`, which chooses. If you set one there, only the first card uses it. `preview` and `compile` need one. |
-| `headline`, `subhead` | Text. When the offer has a `label`, the subhead prints on the back. |
+| `layout` | A name from `layouts.md`. Leave it out for `concepts`, which chooses. If you set one there, the first card uses it when it suits the facts and photos, and the tool says when it doesn't. The others can too when few layouts suit the facts. `preview` and `compile` need one. |
+| `headline`, `subhead` | Text. When `offer` is here in `front` and has a `label`, the subhead can print on the back. Look where it went. |
 | `cta` | What to do, in a few words. It prints right beside the way to do it. |
-| `reply` | Which way that is: `call` (the phone), `visit` (the street, from `event.place` or `address`) or `online` (the website). Leave it out and `cta` decides: "Come in" means visit, "Book online" means online, and anything else means call. With no phone, it's the website. The back prints the others too, as far as they fit. |
+| `reply` | Which way that is: `call` (the phone), `visit` (the street, from `event.place` or `address`) or `online` (the website). Leave it out and `cta` decides. "Come in", "Come by today" or "Visit us" means visit when there's a street, and so can other words that open with coming, seeing or meeting, such as "See our work" or "Meet our team". "Book online", "See our website" or "Scan to book" means online when there's an address to type. Most others mean call, or the website when there's no phone. Look at what prints beside it, and set `reply` if it's the wrong one. The back prints the others too, as far as they fit. |
 | `offer` | `{ "value": "$89", "label": "AC tune-up", "detail": "", "expires": "May 31", "code": "", "terms": "" }`. `value` is the part people see first. Keep it short: it prints larger as "$150" with "off a water heater" as the `label`. |
 | `event` | `{ "month": "OCT", "day": "12", "weekday": "Saturday", "time": "10 am to 4 pm", "place": "77 Main Street" }` |
 | `photo` | A picture, see below. `false` for type alone. |
@@ -62,12 +68,12 @@ The layouts made for one kind of content each need their own field:
 |---|---|
 | `headline`, `body` | Text. On a 4x6, keep the headline under 30 characters and `body` to a sentence. |
 | `items` | Two to four short lines |
-| `offer` | Only when the front has none. It keeps the deal off the front and prints it here. An offer in `front` is repeated on the back by itself, except on a 4x6. |
-| `qr` | `{ "url": "https://..." }`. Up to 500 characters, with no spaces. The page it opens prints beside the code, without tracking tags, and beside the request on a card people answer online. Set a `label` when that address is too long to type or means nothing to people: a shorter one that opens **the same page**, such as `example.com/spring`. |
+| `offer` | Only when the front has none. It keeps the deal off the front and prints it here. An offer in `front` is repeated on the back by itself when it fits with all its conditions, and rarely on a 4x6. Look at the back to see whether it did. |
+| `qr` | `{ "url": "https://..." }`. Up to 500 characters, with no spaces. The page it opens prints beside the code, without tracking tags. On a card people answer online it prints beside the request instead, and the code says "Scan to visit". One over 30 characters, with a `?` or `#` it needs, or, when there's a `website`, on another site doesn't print: the card shows `website` instead, which may be a different page, or no address when there's no `website`. For those, set a `label`: a short address that opens **the same page**, such as `example.com/spring`. It prints **in place of** the address, so never put words such as "See the menu" in it. |
 | `review` | `{ "quote": "", "by": "" }` |
 | `signature` | A name, for a personal card |
-| `disclosure` | Required small print: brokerage, NMLS, equal housing. It prints last on the back, and is never left off. The conditions of an offer go in its own `terms`. |
-| `photo` | A second picture, or `false` for none. Without it, the back shows the starter template's second photo, or your own photo again. |
+| `disclosure` | Required small print: brokerage, NMLS, equal housing. It prints last on the back, and is never left off to save room. **With a brand file for another business than the brief's, that file's line replaces this one, and the tool doesn't say so.** Does the card need both, such as a sponsor's line? Put both in the `disclosure` of a copy of the brand file, for this card. The conditions of an offer go in its own `terms`. |
+| `photo` | A second picture, or `false` for none. Without it, the back shows the starter template's second photo, or your own uploaded photo again. One already on the draft (`elementId`) prints only once, so it can't go here on a two-photo layout (`ledger`, `souvenir` or `journal`), which shows this picture on the front too. Upload it, or pick another layout. |
 
 Sendvo prints the address on the back, so it has less room than the front. On a 4x6, choose three
 things at most.
@@ -87,7 +93,7 @@ card uses the next group in place of the same fields in `front`:
 }
 ```
 
-The other facts stay the same. The layouts differ too, so this is for choosing a message, not for a
+The other facts stay the same. The layouts usually differ too, so this is for choosing a message, not for a
 test. For a real A/B test, change one thing in one finished card (`sendvo-variations`).
 
 ## Pictures
@@ -111,8 +117,13 @@ doesn't put the picture on the draft: `compile` needs the real `uploadId`, which
 ## Names
 
 On targeted cards the text can include fields such as `{{first_name}}` and `{{property_city}}`.
-`sendvo-offer-and-copy` has the list. Not on EDDM. A missing first name prints as "Neighbor" and other
-missing fields print nothing, so read each line without them.
+`sendvo-offer-and-copy` has the list. Not on EDDM. A missing first name prints as "Neighbor", or as
+"Vecino" when `language` is `es`. Other missing fields print nothing, so read each line without them.
+
+**The property fields are different.** Where a record has no property street, town, state or ZIP, Sendvo prints
+the owner's **mailing** one in its place. That can be another house in another town, and no preview shows it. So
+don't write "your house on {{property_line1}}" or "we're working in {{property_city}}" on a card from the map:
+name the town yourself. They're fine on the user's own list when every row has the property's address.
 
 A field Sendvo doesn't know stops the card, because it's usually a typing mistake, such as `city` for
 `property_city`. A column from the user's own list is fine once you name it in `listColumns`.

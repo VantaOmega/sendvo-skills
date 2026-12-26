@@ -31,8 +31,7 @@
       "Fill a bag of used books for $10"
     ],
     "qr": {
-      "url": "https://fairviewbooks.example/fair",
-      "label": "Full schedule"
+      "url": "https://fairviewbooks.example/fair"
     }
   }
 }

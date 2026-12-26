@@ -27,8 +27,7 @@
     "body": "Bring the car in at eight and it's ready by noon. We check the brakes while the wheels are off.",
     "items": ["Mounted and balanced", "Old tires recycled", "Free rotation for a year"],
     "qr": {
-      "url": "https://fairviewtire.example/tires",
-      "label": "See tires for your car"
+      "url": "https://fairviewtire.example/tires"
     }
   }
 }
