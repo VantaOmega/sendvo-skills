@@ -34,8 +34,7 @@
       "terms": "Homes within our service area."
     },
     "qr": {
-      "url": "https://ridgelineroofing.example/check",
-      "label": "Book a roof check"
+      "url": "https://ridgelineroofing.example/check"
     }
   }
 }

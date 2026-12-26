@@ -30,15 +30,16 @@ checking.
 
 - `expectedRevision` is the `designRevision` you just read.
 - One call takes up to 40 operations and saves all of them or none. Send every change together if you can.
-- More than 40? Each answer returns a new `designRevision`. The next call has to use it:
+- More than 40? Each answer says the `designRevision` the design is at now. The next call has to use it:
 
 ```
 First call:   "expectedRevision": 3    the answer says "designRevision": 4
 Second call:  "expectedRevision": 4
 ```
 
-**A `conflict` answer** means the design changed after you read it, perhaps by hand in Sendvo. Read it
-again, keep what the person changed, and write new edits. Don't resend the old ones.
+**A `conflict` answer with `design_changed`** means the design changed after you read it, perhaps by hand in
+Sendvo. Read it again, keep what the person changed, and write new edits. Don't resend the old ones. For any
+other `conflict` reason, follow the returned guidance instead of assuming the design changed.
 
 ## The edits you'll use most
 
@@ -75,7 +76,11 @@ New pieces, sized for a 6x9 front:
   above, or `update_element` with a new `box`.
 - Some elements are locked and take only new words. An empty text isn't allowed: use `remove`.
 - `get_design_reference` lists every field an edit can use. For card sizes go by `sizes.md`, and for a
-  town use `{{property_city}}` or `{{mailing_city}}`.
+  town use `{{property_city}}` or `{{mailing_city}}`. Where a record has no property town, the first one
+  prints the mailing town too, so to say where a home is, write the town out.
+- `set_text` can add only Sendvo's own fields. To add a column of the user's own list, such as
+  `{{last_visit}}`, use `update_element` and put two things in `set`: the `text`, and `tokens` with every field in it,
+  `[{ "key": "last_visit", "fallback": "" }]`.
 
 ## Measure twice
 
@@ -100,8 +105,9 @@ New pieces, sized for a 6x9 front:
 - [ ] Nothing in the address or postage area on the back
 - [ ] The print check has no blockers
 - [ ] The user has seen both sides: the picture in the answer if your app shows one, or `designerUrl`
-- [ ] The real business name and return address show at `reviewUrl`
-- [ ] A card with names still reads well with "Neighbor" in place of a missing first name
+- [ ] The real business name and return address show at `reviewUrl`, once the audience is in too
+- [ ] A card with names still reads well when a first name is missing. A `{{first_name}}` you add here prints
+      "Neighbor" then, in any language. For another word, set its `fallback` in the element's `tokens`
 
 In Sendvo's designer, the user can change the card by hand too. Read the design again before your next
 edit.

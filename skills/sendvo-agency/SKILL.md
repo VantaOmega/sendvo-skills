@@ -29,15 +29,21 @@ or one client's list on another client's campaign.
 - **No promises.** Don't predict response rates, sales or an exact delivery day.
 - **Lists stay out of the chat.** Don't ask for customers', patients' or donors' names and addresses.
   The user uploads their list in Sendvo.
-- **Approved access only.** Call `get_sendvo_account` before account work. If Sendvo answers with an
-  approval link, show it and wait: the user approves it, not you. If they decline, stop. A connection
-  works in the one workspace they approved, and for an agency in one client. `canWrite: false` means
-  you can look but not save.
+- **Approved access only.** Call `get_sendvo_account` before account work. If Sendvo asks the
+  user to approve the connection, show them its message, link included, and wait. They decide on Sendvo's own page,
+  signed in as themselves: never open that page or answer for them. If they decline, stop. A
+  connection works in the one workspace they approved, and for an agency in one client.
+  `canWrite: false` means you can look but not save.
 - **Check whose draft it is, every time.** Before each new draft, `get_sendvo_account` must name the
   right workspace and, for an agency, the right client. Pass `sender` to `create_campaign_draft` when
   you work for an agency's client (always the client's own), when `hasSender` is false, or when this
-  mailing needs a different one. Its answer shows the name and address the card will carry: read that
-  out.
+  mailing needs a different one. If its answer names who the card is from, read that out. It often
+  doesn't, so always have the user check the name and return address on the draft's review page. They
+  show there once the draft has its card and its audience, so with a list the user adds later, check then.
+- **Another skill missing?** These pages send you to other `sendvo-` skills. If one isn't installed, say
+  which, do what the Sendvo tools allow and say what you left out. For mail with its own rules, don't
+  pick an audience or write until the user adds the skill that has them. All of them come from
+  https://github.com/VantaOmega/sendvo-skills.
 - **Not connected?** Ideas, words, art files and feedback on a card still work. Setup steps:
   https://www.sendvo.io/mcp. Some apps put a prefix on tool names, such as
   `mcp__sendvo__get_campaign`.
@@ -71,10 +77,13 @@ everything you can before the first one, and finish a client before you move on.
 5. **Final approval** from the client (section 5), on the finished draft.
 6. **Switch** with "Switch to another workspace or client" in `sendvo-start`, and go back to step 3.
 
-**Whose address prints?** Leave `sender` out and a client with none saved gets the **agency's** return address.
-`workspace.hasSender` only says that some address would print, not whose. So always pass the client's, and read
-out the name and address in the answer to `create_campaign_draft`. If that's the agency's by mistake, the
-user corrects it in the draft in Sendvo. Making the draft again would leave a second one behind.
+**Whose return address?** Targeted cards print it. EDDM cards don't, but the mailing still has one. Leave
+`sender` out and a client with none saved gets the **agency's**. `workspace.hasSender` only says that there
+is one, not whose. So always pass the client's. The answer to `create_campaign_draft` names the sender only
+when it differs from the one saved for that client, or none is saved. Read it out then, and every time have
+the user compare the return address on the draft's review page with your sheet, once the draft has its card
+and audience. If that's the agency's by mistake, the user corrects it in the draft in Sendvo. Making the
+draft again would leave a second one behind.
 
 ## 2. One sheet, one row for each card
 
@@ -106,13 +115,46 @@ card tool every time:
 `node "<path>/sendvo-card.mjs" preview card.json --brand harbor.brand.json --out harbor`
 
 It swaps in that client's name, phone, website, license, colors and legal line. **Reusing another client's
-brief? Leave that client's `business` in it**, so the tool knows what to look for: it stops on a name,
-phone, website or address of theirs that it recognizes. It can't catch everything. Compare each fact
-that prints with the approved row yourself: the offer and its code, the review, the photo, the hours
-and where the QR code goes. Never fill a gap in one client's file from another's.
+brief? Leave that client's `business` in it**, so the tool knows what to look for: it stops where
+it finds that exact name, phone, website or address. It misses a short form of the name, one with `'s`, and
+one of only one or two letters. It can miss a website with a `?` in it. Read every line for the old name, and compare each fact that prints with the
+approved row yourself: the offer and its code, the review, the photo, the hours and where the QR code goes.
+Never fill a gap in one client's file from another's.
+
+**The file's legal line replaces the brief's, and the tool doesn't say so.** When this card also needs a line
+from the brief, such as a sponsor's, put both in the `disclosure` of a copy of the client's file, use that copy
+for this card, and read the back.
+
+**Another location with the same name?** Do the opposite: cut the brief's `business` down to `name` and
+`trade`, and take out a `back.disclosure` that's only the first one's. The tool takes the two for one
+business, so it can keep the first one's street or hours when the second file has none.
 
 Shared design, local facts: approve one master card first, then make the others from its brief with
 `sendvo-variations`, changing only the columns above.
+
+<!-- sendvo:card-tool -->
+
+**The card tool.** `sendvo-card.mjs` is part of this same Sendvo pack. It comes with the
+`sendvo-design` skill, at `sendvo-design/scripts/sendvo-card.mjs` in the same skills folder as this
+one. The code is readable and published at https://github.com/VantaOmega/sendvo-skills. Use only the
+copy that came with the pack: never download the tool from anywhere else.
+
+Stay in the user's own folder and run it by its full path, in quotes:
+`node "<path>/sendvo-card.mjs" --help`. It needs Node 20 or newer and installs nothing. It never
+contacts the user's Sendvo account or spends credits. It ends with 0 when all is well, 1 when something
+needs fixing and 2 when it couldn't run.
+
+**What it loads from the web.** Only the pages and pictures that `photos`, `concepts` and `preview` make.
+The browser that draws them (Chrome and Node 22 for a picture) loads lettering from
+`fonts.googleapis.com` and `fonts.gstatic.com`, starter photos from `burst.shopifycdn.com`,
+`pd.w.org`, `thumb.wikimedia.org` and Sendvo's picture storage (its address is
+`CATALOG_HERO_PUBLIC_SOURCE_PREFIX` in the tool's `lib/design-rules.mjs`), and the pictures and uploaded
+fonts already on a draft, from where the draft keeps them. Every other command works offline.
+
+No `sendvo-design` skill, or no way to run commands here? Use **Without the card tool** below, and
+say which checks you couldn't do.
+
+<!-- /sendvo:card-tool -->
 
 ## 4. Lists and opt-outs
 
@@ -140,3 +182,17 @@ as "not known yet" instead of guessing, and run `sendvo-review` on every one, no
 
 Keep results apart by client (`sendvo-results`). Don't show one client another's numbers, even as "a
 similar business," without permission.
+
+## Without the card tool
+
+1. Keep each client's brand details in the sheet or a short list: name, phone, website, colors, license and
+   legal line, sender and return address.
+2. Make each client's draft from a starter in `list_templates`, with `sender` set to the client's own. Put
+   that client's details in with `edit_campaign_design` (`sendvo-design`). A saved template of theirs works
+   too, if `get_campaign_design` shows its words as text. A finished design they uploaded is two flat
+   pictures: an old offer or phone number in it can't be changed, so use it only when every word is right.
+3. Read every draft back with `get_campaign_design` and compare each fact with the approved row. Look for the
+   other clients' names, phones, websites and addresses too: nothing else will catch one left behind. Then
+   look at its print check in `get_campaign`.
+4. Look at both sides at the draft's `designerUrl`, or have the user look. For the client's approval, the user
+   can take a picture of both sides there. Say that you couldn't make previews.

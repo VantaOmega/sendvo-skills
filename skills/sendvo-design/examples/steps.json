@@ -41,8 +41,7 @@
       "terms": "New customers. Whole-house cleaning."
     },
     "qr": {
-      "url": "https://clearline.example/quote",
-      "label": "Get a price online"
+      "url": "https://clearline.example/quote"
     }
   }
 }

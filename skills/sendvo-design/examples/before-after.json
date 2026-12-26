@@ -43,8 +43,7 @@
       "terms": "Same week, same street."
     },
     "qr": {
-      "url": "https://fairviewexteriors.example/estimate",
-      "label": "Ask for an estimate"
+      "url": "https://fairviewexteriors.example/ask"
     }
   }
 }

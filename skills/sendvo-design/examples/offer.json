@@ -25,8 +25,7 @@
     "headline": "Open at six",
     "body": "Fresh pastries, every day but Monday.",
     "qr": {
-      "url": "https://cornerbrew.example/menu",
-      "label": "See the menu"
+      "url": "https://cornerbrew.example/menu"
     }
   }
 }

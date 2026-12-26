@@ -28,15 +28,21 @@ Work backward from what the user wants to happen, then put the pieces together i
 - **No promises.** Don't predict response rates, sales or an exact delivery day.
 - **Lists stay out of the chat.** Don't ask for customers', patients' or donors' names and addresses.
   The user uploads their list in Sendvo.
-- **Approved access only.** Call `get_sendvo_account` before account work. If Sendvo answers with an
-  approval link, show it and wait: the user approves it, not you. If they decline, stop. A connection
-  works in the one workspace they approved, and for an agency in one client. `canWrite: false` means
-  you can look but not save.
+- **Approved access only.** Call `get_sendvo_account` before account work. If Sendvo asks the
+  user to approve the connection, show them its message, link included, and wait. They decide on Sendvo's own page,
+  signed in as themselves: never open that page or answer for them. If they decline, stop. A
+  connection works in the one workspace they approved, and for an agency in one client.
+  `canWrite: false` means you can look but not save.
 - **Check whose draft it is, every time.** Before each new draft, `get_sendvo_account` must name the
   right workspace and, for an agency, the right client. Pass `sender` to `create_campaign_draft` when
   you work for an agency's client (always the client's own), when `hasSender` is false, or when this
-  mailing needs a different one. Its answer shows the name and address the card will carry: read that
-  out.
+  mailing needs a different one. If its answer names who the card is from, read that out. It often
+  doesn't, so always have the user check the name and return address on the draft's review page. They
+  show there once the draft has its card and its audience, so with a list the user adds later, check then.
+- **Another skill missing?** These pages send you to other `sendvo-` skills. If one isn't installed, say
+  which, do what the Sendvo tools allow and say what you left out. For mail with its own rules, don't
+  pick an audience or write until the user adds the skill that has them. All of them come from
+  https://github.com/VantaOmega/sendvo-skills.
 - **Not connected?** Ideas, words, art files and feedback on a card still work. Setup steps:
   https://www.sendvo.io/mcp. Some apps put a prefix on tool names, such as
   `mcp__sendvo__get_campaign`.
@@ -95,15 +101,15 @@ never under 200 cards. There's only one EDDM size. Say what each choice gives up
 Keep two dates apart: when the card should be **in homes**, and the last day to **submit** it. Start with
 the first and count back.
 
-| Mail type | Sendvo's current guide, once it's printed |
+| Mail type | Sendvo's current guide, from the day it's submitted |
 |---|---|
-| Targeted, First Class | About 5 to 7 business days |
-| EDDM | About 7 to 10 days |
+| Targeted, First Class | 2 business days to print, then about 5 to 7 business days in the mail |
+| EDDM | About 7 to 10 days, printing included |
 
-Allow 2 business days for printing, use the slow end, and add a spare week when the date can't move. If Sendvo
-shows different dates on the draft, use those.
+Use the slow end, and add a spare week when the date can't move. Sendvo's review page can show earlier dates
+for First Class, because it counts weekends as mail days too. Don't plan on those. If it shows later ones, use them.
 
-> Open house Saturday, May 15. In homes by Wednesday, May 5.
+> Open house Saturday, May 15, with targeted cards. In homes by Wednesday, May 5.
 > Back 7 business days for the mail and 2 for printing: April 22. With a spare week, **submit by April 15**.
 
 - **Starting points:** an event, one to two weeks before. A sale, a few days before. A season, two to four
@@ -144,7 +150,7 @@ Get a yes before building the rest:
 >
 > | Mailing | Submit by | In homes by | Offer | Code | Cards | Credits |
 > |---|---|---|---|---|---|---|
-> | 1 | March 16 | March 29 | $40 off your first cleaning, through April 27 | SPRING40 | 1,200 | from Sendvo |
+> | 1 | March 16 | March 29 | $40 off your first cleaning, through April 24 | SPRING40 | 1,200 | from Sendvo |
 > | 2 | April 20 | May 3 | Free downspout flush with any cleaning, through June 11 | FLUSH | 1,200 | from Sendvo |
 >
 > Total: 2,400 cards, and the credits for both. We'll count codes and ask every caller.
@@ -181,7 +187,7 @@ One draft for each mailing. If you made one for the rate, use it. For an agency,
 |---|---|
 | `create_campaign_draft` failed, and the answer has a `campaignId` | The draft exists, without its audience. Change nothing else on it yet. Read it with `get_campaign`, fix the audience, and add it with `attach_audience_to_campaign` and that `campaignId`. Only then put the card in. |
 | It failed with no id | Look in `list_campaigns` first. Try again only if the draft isn't there. |
-| The draft already has another audience | You can't swap it, and the old one stays on. The user can, at `campaignUrl`, where Sendvo shows what will be removed. Then read the draft again. |
+| The draft already has another audience | `attach_audience_to_campaign` leaves the old one on and returns `confirm_removal` with a `replaceConfirmation` code. Ask the user whether to replace it. Only if they agree, call `attach_audience_to_campaign` again with that `replaceConfirmation`, then read the draft again. |
 | EDDM routes are refused | "When Sendvo won't put the routes on the draft" in `sendvo-eddm-routes`. |
 
 Never repeat a refused call unchanged. Keep the name and sender the same when you try again: a different

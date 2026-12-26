@@ -58,8 +58,7 @@
       "terms": "One per visit. Bring this card."
     },
     "qr": {
-      "url": "https://fairviewauto.example/book",
-      "label": "Book a time"
+      "url": "https://fairviewauto.example/book"
     }
   }
 }

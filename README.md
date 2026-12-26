@@ -24,7 +24,7 @@ the total in Sendvo, then send it yourself.
 
 ## Install
 
-Install all 15. They hand work to each other, and four of them use the card tool that comes with
+Install all 15. They hand work to each other, and five of them use the card tool that comes with
 `sendvo-design`.
 
 ### Claude Code
@@ -76,9 +76,9 @@ connect Sendvo: [sendvo.io/mcp](https://www.sendvo.io/mcp).
 
 1. **The skills:** type `/sendvo:sendvo-start` in Claude Code, `$sendvo-start` in Codex, or say "Use the
    sendvo-start skill" anywhere else.
-2. **The connection:** the first time, your assistant shows a link to a Sendvo page, good for up to 15
-   minutes. Choose the workspace it may use, the client if you're an agency, and **Prepare** so it can make
-   drafts. Then **Approve access**.
+2. **The connection:** the first time, your assistant shows a link to a Sendvo page. Only you can use it, signed
+   in to Sendvo, for up to 15 minutes. Choose the workspace your assistant may use, the client if you're an
+   agency, and **Prepare** so it can make drafts. Then **Approve access**. Your assistant can't do this for you.
 
 It should then name that workspace and ask what you want to mail. No workspace to choose? Sign in to
 [Sendvo](https://app.sendvo.io) with the same account and finish setting it up first.
@@ -125,8 +125,14 @@ node "skills/sendvo-design/scripts/sendvo-card.mjs" --help
 ```
 
 - It needs [Node.js](https://nodejs.org) 20 or newer and nothing else to install.
-- It never signs in to Sendvo, changes a draft or spends credits. Previews load lettering from Google Fonts,
-  and starter photos and pictures already on your draft from the web.
+- You can read all of it before you run it. `skills/sendvo-design/scripts/` holds the command, its code in
+  `lib/` and its lists in `data/`. Nothing is minified, and it downloads no code.
+- It never signs in to Sendvo, changes a draft or spends credits.
+- It goes online only to show you cards, or photos to choose from. Your browser then loads lettering from `fonts.googleapis.com` and
+  `fonts.gstatic.com`, starter photos from `burst.shopifycdn.com`, `pd.w.org`, `thumb.wikimedia.org` and
+  Sendvo's picture storage (its address is `CATALOG_HERO_PUBLIC_SOURCE_PREFIX` in
+  `skills/sendvo-design/scripts/lib/design-rules.mjs`), and the pictures and uploaded fonts already on your
+  draft.
 - It keeps a small hidden folder, `.sendvo-card`, beside what it makes. That's its list of the files it wrote,
   so it never overwrites one you changed. If you delete it, use a new folder next time.
 - Preview pictures also need Node 22 and Chrome. Without them you get a web page that looks the same.

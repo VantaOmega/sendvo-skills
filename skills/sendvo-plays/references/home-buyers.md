@@ -35,7 +35,7 @@ than one card.
 ```
 
 - **Area:** the county
-- **Say:** "Would you sell your building in [town]?"
+- **Say:** "Would you sell your building in [county]?"
 - **Offer:** buy it with the tenants in place, if there are any and they really do that
 - **When:** late fall and winter
 - **Watch:** it may be a rental, or the owner may live there. Don't assume either. Never tell owners to

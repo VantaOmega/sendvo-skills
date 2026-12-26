@@ -1,0 +1,66 @@
+// What a search word means on a card. Photo descriptions often say it another way ("terrier" for
+// a dog), or use the word for something else ("hot dog", "coffee table", "a falling droplet").
+
+import { CATS, DOGS, HOUSE, KEYS, KITCHEN, PETS } from "./trades.mjs";
+
+const MEANINGS = [
+	[/\bhot ?dogs?\b/, /hot dog/i],
+	[/\bfood trucks?\b/, /food truck/i],
+	[/\b(dog|pet) (biscuits?|treats?|food)\b/, /dog biscuits|kibble|dog desires/i],
+	[/\b(dogs?|pups?|pupp(y|ies)|doggy|canines?)\b/, DOGS],
+	[/\b(cats?|kittens?|kitty|felines?)\b/, CATS],
+	[/\b(pets?|animals?)\b/, PETS],
+	[/\b(famil(y|ies)|parents?)\b/, /father and child|baby on lap|family feet|sisters sit|older couple/i],
+	[/\b(kids?|child(ren)?|toddlers?)\b/, /\bkid|\bchild\b|baby on lap|sisters sit|small hands/i],
+	[/\b(seniors?|elderly|grandparents?|retire(d|es?|ment)?)\b/, /older couple|old hands|rocking chairs/i],
+	[/\b(team|staff|crew|employees?|coworkers?)\b/, /\bteam |\bstaff |women in business|work meeting/i],
+	[/\b(customers?|clients?|guests?)\b/, /\b(wom[ae]n|m[ae]n|couple|team|student)\b/i],
+	[/\b(people|persons?|humans?|faces?)\b/, /\b(wom[ae]n|m[ae]n|couple|doctor|baby|team|photographer|owner|student|sisters|father|athlete|staff)\b/i],
+	[/\bhappy hours?\b/, /cocktail|\bwine\b|\bbeer\b/i],
+	[
+		/\b(happy|smil(es?|ing))\b/,
+		/smil|happy|grinning/i,
+		"mood"
+	],
+	[/\b(exercise|stationary|spin) bikes?\b/, /exercise bike/i],
+	[/\b(bikes?|bicycles?|cycling|cyclists?)\b/, /bike (ride|wheel)|city bike lane|child's bicycle|^bicycle/i],
+	[/\b(bread|loa(f|ves)|sourdough)\b/, /fresh bread|bagels|market bakery/i],
+	[/\b((house|home|front door) )?keys?\b/, KEYS],
+	[/\b(house|home)s?\b(?! (office|gym))/, HOUSE],
+	[/\bkitchens?\b/, KITCHEN],
+	[/\b(remodel(s|ing|ed)?|renovat(e|ed|ing|ions?))\b/, /renovat|half-painted|framed wall/i],
+	[/\bbath(room)?s?\b/, /bathroom|shower|spa bath/i],
+	[/\b(yards?|backyards?)\b/, /backyard|mowed lawn|green lawn|garden border|hedges/i],
+	[/\b(lawns?|grass)( care| mow(ing|ers?))?\b|\bmow(ing|ers?|ed)?\b/, /^(?!.*lawn chairs).*(mowed lawn|lawn mower|green lawn|neat lawn|campus lawns|pop-up sprinkler)/i],
+	[/\broof(s|ing|tops?)?\b/, /shingle roof|metal roof|grey roof|flat roof|suburban roof|rooftop of/i],
+	[/\bleak(s|ing|y)?\b/, /copper pipe|water droplet falling/i],
+	[/\b(a\/?c|air condition(er|ing)|hvac|cooling)\b/, /condenser|conditioner gauges|heat-pump|ductwork|rooftop HVAC|HVAC units/i],
+	[/\b(furnaces?|heating)\b/, /furnace|heat-pump|ductwork/i],
+	[/\bclean(s|ing|ers?)\b/, /cleaning suppl|spotless|squeegee|pressure washer|carpet-cleaning|gloved hand (wip|shin)/i],
+	[/\b(dentists?|dental|teeth|tooth)\b/, /dentist|dental|toothbrush/i],
+	[/\b(doctors?|physicians?|nurses?)\b/, /doctor|stethoscope/i],
+	[/\b(eyes?|eye ?(glasses|wear|care)|(?<!wine )glasses)\b/, /eyeglass|glasses frames|sunglasses/i],
+	[/\b(skin|skin ?care|facials?)\b/, /skincare|serum|facial|dermatology/i],
+	[/\bhair(cuts?|styl(e|es|ist|ing))?\b/, /\bhair\b|blow ?dry|braids|styling (chair|station)|salon trolley/i],
+	[/\b(gyms?|workouts?|fitness|exercis(e|es|ing))\b/, /^(?!.*manikins).*(\bgym\b|dumbbells|free weights|exercise|workout)/i],
+	[/\b(cars?|vehicles?|autos?)\b/, /sedan|(classic|vintage|sports|lone|masked|painted) car\b|car (wash|raised|window|windshield|glows)/i],
+	[/\b(food|meals?|dish(es)?|dinner)\b/, /plat(ed|es|ters|ing)\b|pasta|pizza|taco|sushi|ramen|hamburger|sandwich|brunch|ribeye|dumplings|takeout|brisket|harvest dinner/i],
+	[/\bburgers?\b/, /hamburger/i],
+	[/\bsalads?\b/, /grain bowls|fresh vegetables flatlay/i],
+	[/\bcoffees?\b/, /espresso|barista|cup of coffee|coffee (beans|mugs|machine|tasting)|(go|open bag of) coffee/i],
+	[/\bflowers?\b/, /bouquet|(cut|potted) flowers|flower (shop|petals|beds)|tulip|fence flowers/i],
+	[/\b(party|parties|celebrat(e|ion|ions|ing))\b/, /celebration|birthday|champagne|confetti|dinner party/i],
+	[/\b(money|cash|savings?)\b/, /coins|counting money|piggy bank/i],
+	[/\b(clothes|clothing|apparel|fashion)\b/, /sweaters|jean jacket|scarf|t ?shirt|garments|sale racks/i],
+	[/\b(jewelry|jewell?er|engagement rings?)\b/, /wedding bands|wristwatch|velvet gift/i],
+	[/\b(shoes?|sneakers?)\b/, /running shoes|in heels/i],
+	[/\b(phones?|cell ?phones?|smartphones?)\b/, /smartphone|cellphone/i],
+	[/\b(schools?|classrooms?|students?)\b/, /school supplies|classroom|student|lecture hall/i],
+	[/\b(christmas|xmas|holidays?)\b/, /holiday|red ribbon/i],
+	[/\b(winter|snow(y|ing)?)\b/, /snow|frost crystals|winter/i],
+	[/\b(fall|autumn)\b/, /autumn|fall foliage|pumpkin|harvest/i],
+	[/\bspring(time)?\b/, /in spring|spring bloom|blooming|tulip/i],
+	[/\b(beach(es)?|coast|ocean|seaside)\b/, /footprints|coast|sea the view/i]
+];
+
+export { MEANINGS };

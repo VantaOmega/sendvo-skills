@@ -42,8 +42,7 @@
     "headline": "Made here every morning",
     "body": "Fresh dough, slow sauce and a table for the whole family. Dine in, take out or have us bring it to you.",
     "qr": {
-      "url": "https://nonnas.example/menu",
-      "label": "See the menu and order"
+      "url": "https://nonnas.example/menu"
     }
   }
 }

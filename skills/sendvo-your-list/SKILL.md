@@ -29,15 +29,21 @@ doubles, missing apartment numbers and people who asked not to be mailed.
 - **No promises.** Don't predict response rates, sales or an exact delivery day.
 - **Lists stay out of the chat.** Don't ask for customers', patients' or donors' names and addresses.
   The user uploads their list in Sendvo.
-- **Approved access only.** Call `get_sendvo_account` before account work. If Sendvo answers with an
-  approval link, show it and wait: the user approves it, not you. If they decline, stop. A connection
-  works in the one workspace they approved, and for an agency in one client. `canWrite: false` means
-  you can look but not save.
+- **Approved access only.** Call `get_sendvo_account` before account work. If Sendvo asks the
+  user to approve the connection, show them its message, link included, and wait. They decide on Sendvo's own page,
+  signed in as themselves: never open that page or answer for them. If they decline, stop. A
+  connection works in the one workspace they approved, and for an agency in one client.
+  `canWrite: false` means you can look but not save.
 - **Check whose draft it is, every time.** Before each new draft, `get_sendvo_account` must name the
   right workspace and, for an agency, the right client. Pass `sender` to `create_campaign_draft` when
   you work for an agency's client (always the client's own), when `hasSender` is false, or when this
-  mailing needs a different one. Its answer shows the name and address the card will carry: read that
-  out.
+  mailing needs a different one. If its answer names who the card is from, read that out. It often
+  doesn't, so always have the user check the name and return address on the draft's review page. They
+  show there once the draft has its card and its audience, so with a list the user adds later, check then.
+- **Another skill missing?** These pages send you to other `sendvo-` skills. If one isn't installed, say
+  which, do what the Sendvo tools allow and say what you left out. For mail with its own rules, don't
+  pick an audience or write until the user adds the skill that has them. All of them come from
+  https://github.com/VantaOmega/sendvo-skills.
 - **Not connected?** Ideas, words, art files and feedback on a card still work. Setup steps:
   https://www.sendvo.io/mcp. Some apps put a prefix on tool names, such as
   `mcp__sendvo__get_campaign`.
@@ -76,8 +82,10 @@ Column names can be anything. Sendvo asks the user to match them.
 **To print a column on the card,** the user matches it as **Custom merge field**. Its name in small letters,
 with `_` for spaces, becomes the field: `Last visit` prints with `{{last_visit}}`. Keep the name to letters
 and spaces, `Dog name` rather than `Dog's name`, because other signs become `_` too. Put
-`"listColumns": { "Last visit": "March 3" }` in the design brief, or the card tool takes the field for a
-typing mistake. The example is only for the preview and never prints.
+`"listColumns": { "Last visit": "March 3" }` in the design brief, or the card tool in
+`sendvo-design` takes the field for a typing mistake. The example is only for the preview and never prints.
+Changing a draft without the card tool? `set_text` refuses a column of theirs that isn't in that piece of
+text yet. To add one, use `update_element` and put two things in `set`: the `text`, and `tokens` with every field in it, `[{ "key": "last_visit", "fallback": "" }]`.
 
 - **Some names don't work:** Sendvo keeps columns called note, notes, phone, email or source_id private and
   never prints them, and the card tool refuses them. Don't rename one to get around that. If it holds one
@@ -87,9 +95,9 @@ typing mistake. The example is only for the preview and never prints.
 - **Property fields** such as `{{property_line1}}` print the **mailing** address when a row has no property
   address. Don't write "your house at" unless every row has one.
 
-**Empty cells.** A missing first name prints as "Neighbor". Anything else missing prints nothing, so "Last
-here on {{last_visit}}." becomes "Last here on ." Use a column only if every row has it, or take those rows
-out. `preview --blank` shows the card with every field empty.
+**Empty cells.** A missing first name prints as "Neighbor", or as "Vecino" when the brief's `language` is
+`es`. Anything else missing prints nothing, so "Last here on {{last_visit}}." becomes "Last here on ." Use a
+column only if every row has it, or take those rows out. Step 4 tests the card with every field empty.
 
 **Two pets, cars or children at one address?** Removing doubles keeps one of the rows, so the card names one
 dog and leaves out the other. Put both in one cell first, "Biscuit and Olive", and write a line that works
@@ -118,8 +126,8 @@ Use `sendvo-offer-and-copy` and `sendvo-design` with a **targeted** size: 4x6, 6
 
 ## 3. Make the draft, then hand over the upload
 
-Check whose account it is and which sender prints, as in the ground rules. The draft and the list both go
-there, so for an agency it has to be the client whose list this is.
+Check whose account it is and which sender the draft carries, as in the ground rules. The draft and the list both
+go there, so for an agency it has to be the client whose list this is.
 
 1. `create_campaign_draft` **without** an audience, with a clear name, and put the design in.
 2. Give the user the `campaignUrl` from `get_campaign`. Under **Audience** they choose **Upload a CSV**,
@@ -134,10 +142,17 @@ from an uploaded list. An address written differently can slip through, so don't
 ## 4. Check it
 
 `get_campaign` again. Compare its recipients with the row count from step 1, and find out why if
-they're far apart. The proof in Sendvo shows a few sample rows, not one you pick, so test the hard cases in
-the card tool. Ask how many letters the longest name in the file has, not whose it is, and preview a
-made-up one at least that long: `"listColumns": { "first_name": "Maximiliana-Rose" }`. Then `preview --blank`,
-with every field empty. The upload screen says how many rows miss something the card prints.
+they're far apart. The upload screen says how many rows miss something the card prints. With the list in,
+the review page also shows the name and return address: have the user check them now.
+
+The proof in Sendvo shows a few sample rows, not one you pick, so test the hard cases with the card tool in
+`sendvo-design`, which says how to run it. Ask how many letters the longest name in the file has, not whose it
+is, and preview a made-up one at least that long: `"listColumns": { "first_name": "Maximiliana-Rose" }`. Then
+`preview --blank`, with every field empty.
+
+**No `sendvo-design` skill, or no way to run commands here?** Read the design with `get_campaign_design`. Leave
+room for a name that long on every line that prints one, and read each line with its field empty. Say that you
+couldn't test either one, and have the user look closely at the proof.
 
 Finish with `sendvo-review`.
 

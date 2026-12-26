@@ -29,8 +29,9 @@ could yours sell for?", can go to owners.
 - **Say:** "Know someone who'd love to live here?"
 - **Offer:** a showing by appointment
 - **When:** submit it the day the home is listed
-- **Watch:** use the real listing photo, or none (`"photo": false`). The card tool stops on a gallery house. The home may sell before the card lands, so make the agent the
-  person to call either way
+- **Watch:** use the real listing photo, or none (`"photo": false`), never a gallery house. The card tool stops
+  on one only when the words say so, as "Just listed" does, so look at every photo yourself. The home may sell
+  before the card lands, so make the agent the person to call either way
 
 ### Open house for the neighbors
 
@@ -103,11 +104,15 @@ could yours sell for?", can go to owners.
 - Brokerage name on every card, plus the license number and the equal housing logo or words as the state
   and brokerage require. Many brokerages approve ads first, so ask.
 - **Some states set how large those print.** In Texas, the broker's name is at least half the size of the
-  largest contact information on the card. `preview` lists the size of each, so compare them. If it's too small,
-  enlarge it on the draft and look again.
+  largest contact information on the card. When the brief has a license or `disclosure`, `preview` lists its size
+  beside the business name's and the phone's. It doesn't measure a website or street, so compare every one by
+  its `sizePx` in `get_campaign_design`. A line that also has `inlineStyleRanges`, `autoFit` or `baseline`, or
+  has no `sizePx`, can print smaller than either one says: take those three off it with `update_element` and
+  `unset`, and give it a `sizePx`. If the name is too small, enlarge it on the draft and look again.
 - **Fair housing applies to words, pictures and the choice of area.** Describe the home, never the people.
   No "perfect for families," "safe neighborhood" or "exclusive community." Don't pick or skip an area
   because of who lives there.
-- With EDDM, add `--regulated` so routes aren't ranked by income or children.
+- With EDDM, add `--regulated` to the route picker so routes aren't ranked by income or children. Choosing
+  them by hand? Leave income, children and age out of it.
 - Home value estimates are estimates. Say so.
 - "Guaranteed sale" and "I have a buyer" have to be true, with terms.

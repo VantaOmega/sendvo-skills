@@ -11,7 +11,8 @@ pick an audience, so start with the rules at the end.
 ```
 
 - **Area:** 10 miles around the office. The owner may live in another state, so ask compliance whether
-  owners elsewhere can get it. If not, use EDDM, which reaches only the homes on the route
+  owners elsewhere can get it. If not, use EDDM, which goes only to addresses on the routes you pick,
+  renters and businesses included
 - **Say:** "Does your home insurance still fit your home?"
 - **Offer:** a free coverage review with a named local agent
 - **When:** monthly, to homes that changed owners about eleven months ago, when a first policy may be
@@ -101,7 +102,7 @@ An ad for debt relief is a different job with its own rules, so that one goes to
 **On every card:**
 
 - **Pick areas by distance, not by people.** Check "Fair and lawful" in `sendvo-audience`. With EDDM,
-  always add `--regulated`.
+  always add `--regulated` to the route picker. Choosing routes by hand? Leave income, children and age out of it.
 - **Mortgage:** NMLS number for the person and the company, and the equal housing words or logo.
 - **Insurance:** license number where required, only states they're licensed in, and the insurer's own
   approval steps. **Some states set its size.** California ties it to the size of the phone number or address on the card,

@@ -29,15 +29,21 @@ Someone scanned a postcard while standing at their kitchen counter. The page has
 - **No promises.** Don't predict response rates, sales or an exact delivery day.
 - **Lists stay out of the chat.** Don't ask for customers', patients' or donors' names and addresses.
   The user uploads their list in Sendvo.
-- **Approved access only.** Call `get_sendvo_account` before account work. If Sendvo answers with an
-  approval link, show it and wait: the user approves it, not you. If they decline, stop. A connection
-  works in the one workspace they approved, and for an agency in one client. `canWrite: false` means
-  you can look but not save.
+- **Approved access only.** Call `get_sendvo_account` before account work. If Sendvo asks the
+  user to approve the connection, show them its message, link included, and wait. They decide on Sendvo's own page,
+  signed in as themselves: never open that page or answer for them. If they decline, stop. A
+  connection works in the one workspace they approved, and for an agency in one client.
+  `canWrite: false` means you can look but not save.
 - **Check whose draft it is, every time.** Before each new draft, `get_sendvo_account` must name the
   right workspace and, for an agency, the right client. Pass `sender` to `create_campaign_draft` when
   you work for an agency's client (always the client's own), when `hasSender` is false, or when this
-  mailing needs a different one. Its answer shows the name and address the card will carry: read that
-  out.
+  mailing needs a different one. If its answer names who the card is from, read that out. It often
+  doesn't, so always have the user check the name and return address on the draft's review page. They
+  show there once the draft has its card and its audience, so with a list the user adds later, check then.
+- **Another skill missing?** These pages send you to other `sendvo-` skills. If one isn't installed, say
+  which, do what the Sendvo tools allow and say what you left out. For mail with its own rules, don't
+  pick an audience or write until the user adds the skill that has them. All of them come from
+  https://github.com/VantaOmega/sendvo-skills.
 - **Not connected?** Ideas, words, art files and feedback on a card still work. Setup steps:
   https://www.sendvo.io/mcp. Some apps put a prefix on tool names, such as
   `mcp__sendvo__get_campaign`.
@@ -111,13 +117,16 @@ Sendvo. The user enters the page's address there and gets a short link back.
   address in the code means nothing gets counted.
 - **Off, or not shown:** the QR code holds the page's address. `sendvo-results` has tagged links.
 
-In a brief, that link goes in `back.qr.url`: up to 500 characters, with no spaces. Its address prints beside
-the code. If it's a short link for counting, or too long to type, set `back.qr.label` to a shorter address
-that opens **the same page**, such as `marlowheating.example/spring`.
+In a brief, that link goes in `back.qr.url`: up to 500 characters, with no spaces. Its address prints when
+it's short enough to type and on the business's own site, or on any site when the brief has no website: beside
+the code, or beside the request on a card people answer online. Otherwise the card shows the business's website, which may be a different page, or no
+address when the brief has no website. So for a short link for counting, a page on another site
+(a booking page, say), one over 30 characters, or one that needs a `?` or `#`, set `back.qr.label` to a short
+address that opens **the same page**, such as `marlowheating.example/spring`. It prints in place of the
+address, so don't put words such as "See the offer" in it. Read it on the preview.
 
 On a draft, it's one `set_qr` operation inside `edit_campaign_design`. That changes **only the code**, so change
-the printed address with `set_text` in the same call. No QR code on the card yet? `set_qr` can't add one. Put
-it in the brief and compile again with `sendvo-design`.
+the printed address with `set_text` in the same call:
 
 ```json
 {
@@ -131,8 +140,53 @@ it in the brief and compile again with `sendvo-design`.
 ```
 
 Take the revision and both ids from `get_campaign_design`. Is the address printed on the front too? Change
-it there as well. Use the full address with `https://`.
-A `conflict` answer means the draft changed, so read it again first.
+it there as well. **`set_text` replaces everything in that piece of text,** and any part of it with its own size
+or color goes back to the look of the rest. Is the phone number in the same piece? Write it in `text` too, and
+look at the card again. Use the full address with `https://`.
+
+**No QR code on the card yet?** `set_qr` can't add one. The user can add it at the draft's `designerUrl`, or
+you can with `add_element`. Choose an empty spot away from the address area, at least 63 units (3/4
+inch) wide and high. **Print the page's address with it,** for people who type. This pair is on the left of a
+6x9 back. Is an address on the card already? Leave out the second piece, and make the printed one open the
+same page with `set_text`:
+
+```json
+{
+  "campaignId": "CAMPAIGN_ID",
+  "expectedRevision": 7,
+  "operations": [
+    {
+      "op": "add_element",
+      "side": "back",
+      "element": {
+        "kind": "qr",
+        "value": "https://marlowheating.example/spring",
+        "box": { "x": 42, "y": 300, "w": 84, "h": 84 }
+      }
+    },
+    {
+      "op": "add_element",
+      "side": "back",
+      "element": {
+        "kind": "text",
+        "role": "body",
+        "text": "marlowheating.example/spring",
+        "font": { "google": { "family": "Inter" } },
+        "sizePx": 14,
+        "weight": 600,
+        "color": "#1A1A1A",
+        "lineHeight": 1.2,
+        "box": { "x": 42, "y": 392, "w": 240, "h": 20 }
+      }
+    }
+  ]
+}
+```
+
+Then read the print check in `get_campaign`. **It doesn't notice a code that covers words or a picture,** so
+have the user look at both sides at the draft's `designerUrl` before you call it done.
+A `conflict` answer with `design_changed` means the design changed after you read it, so read it again first.
+For any other `conflict`, follow the message instead: a card that's already on its way can't be edited.
 
 ## Test it
 
